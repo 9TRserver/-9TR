@@ -19,31 +19,50 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
             background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
         .topbar {
             width: 100%;
-            max-width: 1000px;
-            padding: 18px 20px 0;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+            border-bottom: 1px solid #18181b;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #3f3f46;
         }
 
         .top-btn {
             background: rgba(20, 20, 22, 0.85);
             color: #ffffff;
             border: 1px solid #3f3f46;
-            padding: 9px 18px;
+            padding: 8px 18px;
             border-radius: 999px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
         .top-btn:hover {
@@ -51,58 +70,80 @@
             background: #27272a;
         }
 
-        .container {
+        .layout {
             width: 100%;
-            max-width: 1000px;
-            padding: 28px 20px 50px;
-            text-align: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 20px 48px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 20px;
+            flex: 1;
         }
 
-        .header {
-            margin-bottom: 32px;
+        @media (max-width: 820px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
         }
 
-        .logo {
-            width: 105px;
-            height: 105px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #ffffff30;
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
-            margin-bottom: 14px;
+        .sidebar {
+            background: rgba(20, 20, 22, 0.82);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 16px;
+            height: fit-content;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .title {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 2px;
+        .side-btn {
+            width: 100%;
+            text-align: right;
+            background: #111113;
+            color: #d4d4d8;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .subtitle {
-            color: #9ca3af;
-            margin-top: 6px;
+        .side-btn:hover {
+            border-color: #52525b;
+            color: #fff;
         }
 
-        .panel {
+        .side-btn.active {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .main-panel {
             background: rgba(20, 20, 22, 0.82);
             border: 1px solid #27272a;
             border-radius: 16px;
             padding: 26px;
             backdrop-filter: blur(10px);
-            text-align: right;
-            margin-bottom: 24px;
+            min-height: 460px;
         }
 
-        .form-box {
-            display: none;
-            margin-top: 18px;
-            padding-top: 18px;
-            border-top: 1px solid #27272a;
+        .panel-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
         }
 
-        .form-box.open {
-            display: block;
+        .panel-sub {
+            color: #9ca3af;
+            font-size: 0.92rem;
+            margin-bottom: 20px;
         }
 
         .field {
@@ -111,10 +152,10 @@
 
         label {
             display: block;
-            color: #e5e5e5;
             font-weight: 700;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
+            color: #e5e5e5;
+            margin-bottom: 7px;
+            font-size: 0.93rem;
         }
 
         select, input[type="text"], textarea {
@@ -133,32 +174,31 @@
         }
 
         textarea {
-            min-height: 130px;
+            min-height: 150px;
             resize: vertical;
         }
 
-        .file-drop {
+        .file-box {
             background: #0b0b0d;
             border: 1px dashed #3f3f46;
             border-radius: 12px;
-            padding: 16px;
-            text-align: center;
+            padding: 14px;
             color: #9ca3af;
         }
 
-        .attachments-preview {
+        .att-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 12px;
+            gap: 8px;
+            margin-top: 10px;
         }
 
         .att-chip {
             background: #18181b;
             border: 1px solid #3f3f46;
-            border-radius: 10px;
-            padding: 6px 12px;
-            font-size: 0.85rem;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.84rem;
             color: #e5e5e5;
         }
 
@@ -170,7 +210,7 @@
             font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
         .btn-primary {
@@ -182,49 +222,53 @@
             background: #d4d4d8;
         }
 
-        .btn-ghost {
-            background: #18181b;
-            color: #ffffff;
+        .alert {
+            background: #141416;
             border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 16px;
+            color: #e5e5e5;
+            margin-bottom: 16px;
+            line-height: 1.7;
         }
 
-        .actions {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-        }
-
-        .tickets-list {
-            display: grid;
-            gap: 14px;
-            margin-top: 14px;
+        .alert.ban {
+            background: rgba(24, 10, 12, 0.92);
+            border-color: #7f1d1d;
+            color: #fecaca;
         }
 
         .ticket-card {
-            background: rgba(12, 12, 14, 0.9);
+            background: #0c0c0e;
             border: 1px solid #27272a;
             border-radius: 14px;
             padding: 18px;
+            margin-bottom: 14px;
         }
 
-        .ticket-top {
+        .ticket-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
             flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 10px;
         }
 
         .badge {
             background: #18181b;
             border: 1px solid #3f3f46;
-            color: #ffffff;
+            color: #fff;
             border-radius: 999px;
-            padding: 3px 12px;
-            font-size: 0.82rem;
+            padding: 3px 11px;
+            font-size: 0.8rem;
             direction: ltr;
+            display: inline-block;
+        }
+
+        .badge.closed {
+            color: #a1a1aa;
+            border-color: #27272a;
         }
 
         .ticket-desc {
@@ -241,77 +285,65 @@
         }
 
         .ticket-imgs img {
-            width: 110px;
-            height: 75px;
+            width: 120px;
+            height: 80px;
             object-fit: cover;
             border-radius: 8px;
             border: 1px solid #3f3f46;
         }
 
-        .ban-box {
+        .tab-view {
             display: none;
-            background: rgba(24, 10, 12, 0.92);
-            border: 1px solid #7f1d1d;
-            color: #fecaca;
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-            margin-bottom: 24px;
         }
 
-        .ban-box.show {
+        .tab-view.active {
             display: block;
-        }
-
-        .msg {
-            margin-top: 12px;
-            color: #d4d4d8;
-            font-size: 0.92rem;
         }
 
         footer {
             color: #52525b;
             font-size: 0.9rem;
-            padding: 20px;
+            padding: 18px;
             border-top: 1px solid #18181b;
             width: 100%;
             text-align: center;
-            margin-top: auto;
         }
     </style>
 </head>
 <body>
 
-    <div class="topbar">
-        <button type="button" class="top-btn" id="supportBtn">الدعم الفني</button>
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="9TR.png" alt="9TR">
+            <span>9TR الدعم الفني</span>
+        </a>
         <div style="display:flex;gap:8px;">
             <a href="index.html" class="top-btn">الأدوات</a>
             <a href="admin.html" class="top-btn">دخول</a>
         </div>
-    </div>
+    </header>
 
-    <div class="container">
-        <header class="header">
-            <img src="9TR.png" alt="9TR Logo" class="logo">
-            <h1 class="title">9TR TICKETS</h1>
-            <p class="subtitle">اضغط «الدعم الفني» لفتح تذكرة جديدة واختيار الأداة</p>
-        </header>
+    <div class="layout">
+        <aside class="sidebar">
+            <button type="button" class="side-btn active" data-tab="open">فتح تذكرة</button>
+            <button type="button" class="side-btn" data-tab="mine">تذاكري</button>
+        </aside>
 
-        <div class="ban-box" id="banBox">
-            <h2 style="margin-bottom:8px;">تم حظرك من نظام التذاكر</h2>
-            <p id="banReason">لا يمكنك فتح أو عرض التذاكر حالياً.</p>
-        </div>
-
-        <section class="panel" id="mainPanel">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                <div>
-                    <h2 style="color:#fff;font-size:1.3rem;">فتح تذكرة</h2>
-                    <p style="color:#9ca3af;font-size:0.9rem;">اختر الأداة، اكتب الوصف، وأرفق ملفاتك أو صورك</p>
-                </div>
-                <button type="button" class="btn btn-primary" id="openTicketBtn">فتح تذكرة</button>
+        <main class="main-panel">
+            <div class="alert ban" id="banAlert" style="display:none;">
+                <strong>تم حظرك من نظام التذاكر</strong>
+                <div id="banText"></div>
             </div>
 
-            <div class="form-box open" id="formBox">
+            <!-- تبويب فتح تذكرة -->
+            <section class="tab-view active" id="tab-open">
+                <h1 class="panel-title">فتح تذكرة جديدة</h1>
+                <p class="panel-sub">اختر الأداة، اكتب الوصف، وأرفق ملفاتك. مسموح بتذكرة مفتوحة واحدة فقط في نفس الوقت.</p>
+
+                <div class="alert" id="alreadyOpenAlert" style="display:none;">
+                    لديك تذكرة مفتوحة بالفعل حالياً. لا يمكنك فتح أكثر من تذكرة حتى يتم إغلاقها أو حذفها من الإدارة.
+                </div>
+
                 <form id="ticketForm">
                     <div class="field">
                         <label for="toolSelect">الأداة</label>
@@ -329,26 +361,25 @@
                     </div>
 
                     <div class="field">
-                        <label for="attachmentsInput">المرفقات</label>
-                        <div class="file-drop">
+                        <label for="attachmentsInput">المرفقات (صور أو ملفات حتى 2MB لكل ملف)</label>
+                        <div class="file-box">
                             <input type="file" id="attachmentsInput" multiple accept="image/*,.rar,.zip,.txt,.log,.pdf">
                         </div>
-                        <div class="attachments-preview" id="attachmentsPreview"></div>
+                        <div class="att-list" id="attachmentsPreview"></div>
                     </div>
 
-                    <div class="actions">
-                        <button type="button" class="btn btn-ghost" id="cancelBtn">إلغاء</button>
-                        <button type="submit" class="btn btn-primary">إرسال التذكرة</button>
-                    </div>
-                    <div class="msg" id="formMsg"></div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">إرسال التذكرة</button>
+                    <span id="formMsg" style="margin-right:12px;color:#d4d4d8;font-size:0.9rem;"></span>
                 </form>
-            </div>
-        </section>
+            </section>
 
-        <section class="panel" id="listPanel">
-            <h2 style="color:#fff;font-size:1.25rem;margin-bottom:10px;">تذاكرك</h2>
-            <div class="tickets-list" id="ticketsList"></div>
-        </section>
+            <!-- تبويب تذاكري -->
+            <section class="tab-view" id="tab-mine">
+                <h1 class="panel-title">تذاكري</h1>
+                <p class="panel-sub">تابع حالة تذاكرك هنا. إغلاق التذكرة متاح للإدارة فقط.</p>
+                <div id="myTicketsList"></div>
+            </section>
+        </main>
     </div>
 
     <footer>
@@ -358,6 +389,7 @@
     <script>
         const TICKETS_KEY = "9tr_tickets_v2";
         const BANS_KEY = "9tr_banned_users_v2";
+        const USERS_KEY = "9tr_users_v2";
         const DEVICE_KEY = "9tr_device_id_v1";
 
         const TOOLS = [
@@ -385,70 +417,86 @@
             localStorage.setItem(key, JSON.stringify(val));
         }
 
-        function checkBanned(name) {
+        function recordUser(name, dev) {
+            const users = readArr(USERS_KEY);
+            const idx = users.findIndex(u => u.device === dev);
+            const now = new Date().toLocaleString("ar-JO");
+            if (idx >= 0) {
+                if (name) users[idx].name = name;
+                users[idx].lastSeen = now;
+            } else {
+                users.unshift({
+                    device: dev,
+                    name: name || "مستخدم",
+                    lastSeen: now
+                });
+            }
+            writeArr(USERS_KEY, users);
+        }
+
+        function getBan(name, dev) {
             const bans = readArr(BANS_KEY);
-            const dev = getDeviceId();
-            const cleanName = (name || "").trim().toLowerCase();
+            const clean = (name || "").trim().toLowerCase();
             return bans.find(b =>
-                b.device === dev || (cleanName && b.target.toLowerCase() === cleanName)
+                (b.device && b.device === dev) ||
+                (clean && (b.target || "").toLowerCase() === clean)
             );
         }
 
         const deviceId = getDeviceId();
-        const banBox = document.getElementById("banBox");
-        const mainPanel = document.getElementById("mainPanel");
-        const listPanel = document.getElementById("listPanel");
-        const activeBan = checkBanned("");
-
-        if (activeBan) {
-            banBox.classList.add("show");
-            document.getElementById("banReason").textContent = activeBan.reason || "تم حظر جهازك من نظام التذاكر.";
-            mainPanel.style.display = "none";
-            listPanel.style.display = "none";
-        }
+        recordUser("", deviceId);
 
         const toolSelect = document.getElementById("toolSelect");
         toolSelect.innerHTML = TOOLS.map(t => `<option value="${t.value}">${t.label}</option>`).join("");
 
-        const params = new URLSearchParams(location.search);
-        const preTool = params.get("tool");
-        if (preTool && TOOLS.some(t => t.value === preTool)) {
-            toolSelect.value = preTool;
+        const pre = new URLSearchParams(location.search).get("tool");
+        if (pre && TOOLS.some(t => t.value === pre)) toolSelect.value = pre;
+
+        // التنقل بين التبويبات
+        const sideBtns = document.querySelectorAll(".side-btn");
+        const tabViews = document.querySelectorAll(".tab-view");
+
+        function switchTab(name) {
+            sideBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+            tabViews.forEach(v => v.classList.toggle("active", v.id === `tab-${name}`));
+            if (name === "mine") renderMyTickets();
+            if (name === "open") updateOpenState();
         }
 
-        const formBox = document.getElementById("formBox");
-        const supportBtn = document.getElementById("supportBtn");
-        const openTicketBtn = document.getElementById("openTicketBtn");
-        const cancelBtn = document.getElementById("cancelBtn");
-        const ticketForm = document.getElementById("ticketForm");
-        const attachmentsInput = document.getElementById("attachmentsInput");
-        const attachmentsPreview = document.getElementById("attachmentsPreview");
-        const formMsg = document.getElementById("formMsg");
+        sideBtns.forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-        let parsedAttachments = [];
+        function hasOpenTicket() {
+            const tickets = readArr(TICKETS_KEY);
+            return tickets.some(t => t.device === deviceId && t.status !== "مغلقة");
+        }
 
-        function toggleForm(forceOpen) {
-            if (activeBan) return;
-            if (typeof forceOpen === "boolean") {
-                formBox.classList.toggle("open", forceOpen);
+        function updateOpenState() {
+            const ban = getBan("", deviceId);
+            const banAlert = document.getElementById("banAlert");
+            const form = document.getElementById("ticketForm");
+            const already = document.getElementById("alreadyOpenAlert");
+
+            if (ban) {
+                banAlert.style.display = "block";
+                document.getElementById("banText").textContent = ban.reason || "تم حظر جهازك من فتح التذاكر.";
+                form.style.display = "none";
+                already.style.display = "none";
+                return;
+            }
+
+            banAlert.style.display = "none";
+            if (hasOpenTicket()) {
+                already.style.display = "block";
+                form.style.display = "none";
             } else {
-                formBox.classList.toggle("open");
+                already.style.display = "none";
+                form.style.display = "block";
             }
         }
 
-        supportBtn.addEventListener("click", () => {
-            toggleForm(true);
-            formBox.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-
-        openTicketBtn.addEventListener("click", () => toggleForm());
-        cancelBtn.addEventListener("click", () => {
-            ticketForm.reset();
-            parsedAttachments = [];
-            attachmentsPreview.innerHTML = "";
-            formMsg.textContent = "";
-            toggleForm(false);
-        });
+        const attachmentsInput = document.getElementById("attachmentsInput");
+        const attachmentsPreview = document.getElementById("attachmentsPreview");
+        let parsedAttachments = [];
 
         attachmentsInput.addEventListener("change", async () => {
             const files = Array.from(attachmentsInput.files || []);
@@ -457,74 +505,39 @@
 
             for (const file of files) {
                 if (file.size > 2 * 1024 * 1024) {
-                    const chip = document.createElement("div");
-                    chip.className = "att-chip";
-                    chip.textContent = `${file.name} (أكبر من 2MB - لن يُحفظ محلياً)`;
-                    attachmentsPreview.appendChild(chip);
+                    attachmentsPreview.innerHTML += `<span class="att-chip">${file.name} (أكبر من 2MB)</span>`;
                     continue;
                 }
-
-                const dataUrl = await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.onload = () => resolve(reader.result);
-                    reader.readAsDataURL(file);
+                const dataUrl = await new Promise(resolve => {
+                    const r = new FileReader();
+                    r.onload = () => resolve(r.result);
+                    r.readAsDataURL(file);
                 });
-
                 const isImg = file.type.startsWith("image/");
                 parsedAttachments.push({
                     name: file.name,
-                    type: file.type,
                     isImg,
                     dataUrl: isImg ? dataUrl : ""
                 });
-
-                const chip = document.createElement("div");
-                chip.className = "att-chip";
-                chip.textContent = file.name;
-                attachmentsPreview.appendChild(chip);
+                attachmentsPreview.innerHTML += `<span class="att-chip">${file.name}</span>`;
             }
         });
 
-        function renderTickets() {
-            const list = readArr(TICKETS_KEY).filter(t => !checkBanned(t.sender));
-            const box = document.getElementById("ticketsList");
-            if (!list.length) {
-                box.innerHTML = `<p style="color:#9ca3af;">لا توجد تذاكر حالياً.</p>`;
-                return;
-            }
-
-            box.innerHTML = list.map(t => `
-                <article class="ticket-card">
-                    <div class="ticket-top">
-                        <div>
-                            <strong>#${t.id}</strong> — <span class="badge"># ${t.tool}</span>
-                        </div>
-                        <span style="color:#9ca3af;font-size:0.85rem;">${t.sender} • ${t.createdAt}</span>
-                    </div>
-                    <p class="ticket-desc">${t.desc.replace(/</g, "&lt;")}</p>
-                    ${
-                        t.attachments && t.attachments.length
-                            ? `<div class="ticket-imgs">
-                                ${t.attachments.map(a => a.isImg
-                                    ? `<img src="${a.dataUrl}" alt="${a.name}">`
-                                    : `<span class="att-chip">${a.name}</span>`
-                                ).join("")}
-                               </div>`
-                            : ""
-                    }
-                </article>
-            `).join("");
-        }
-
-        ticketForm.addEventListener("submit", (e) => {
+        document.getElementById("ticketForm").addEventListener("submit", (e) => {
             e.preventDefault();
-            const sender = document.getElementById("senderName").value.trim();
-            const banHit = checkBanned(sender);
-            if (banHit) {
-                banBox.classList.add("show");
-                document.getElementById("banReason").textContent = banHit.reason || "تم حظرك من إرسال التذاكر.";
+            if (hasOpenTicket()) {
+                updateOpenState();
                 return;
             }
+
+            const sender = document.getElementById("senderName").value.trim();
+            const ban = getBan(sender, deviceId);
+            if (ban) {
+                updateOpenState();
+                return;
+            }
+
+            recordUser(sender, deviceId);
 
             const tickets = readArr(TICKETS_KEY);
             tickets.unshift({
@@ -539,14 +552,49 @@
             });
             writeArr(TICKETS_KEY, tickets);
 
-            ticketForm.reset();
+            e.target.reset();
             parsedAttachments = [];
             attachmentsPreview.innerHTML = "";
-            formMsg.textContent = "تم إرسال التذكرة بنجاح.";
-            renderTickets();
+            document.getElementById("formMsg").textContent = "تم إرسال التذكرة بنجاح.";
+            updateOpenState();
+            switchTab("mine");
         });
 
-        renderTickets();
+        function renderMyTickets() {
+            const list = readArr(TICKETS_KEY).filter(t => t.device === deviceId);
+            const box = document.getElementById("myTicketsList");
+
+            if (!list.length) {
+                box.innerHTML = `<p style="color:#9ca3af;">لا توجد تذاكر مسجلة لك حالياً.</p>`;
+                return;
+            }
+
+            box.innerHTML = list.map(t => `
+                <article class="ticket-card">
+                    <div class="ticket-head">
+                        <div>
+                            <strong>#${t.id}</strong> — <span class="badge"># ${t.tool}</span>
+                        </div>
+                        <span class="badge ${t.status === "مغلقة" ? "closed" : ""}">${t.status || "مفتوحة"}</span>
+                    </div>
+                    <div style="color:#9ca3af;font-size:0.84rem;margin-bottom:8px;">${t.sender} • ${t.createdAt}</div>
+                    <p class="ticket-desc">${String(t.desc).replace(/</g, "&lt;")}</p>
+                    ${
+                        t.attachments && t.attachments.length
+                            ? `<div class="ticket-imgs">
+                                ${t.attachments.map(a => a.isImg
+                                    ? `<img src="${a.dataUrl}" alt="${a.name}">`
+                                    : `<span class="att-chip">${a.name}</span>`
+                                ).join("")}
+                               </div>`
+                            : ""
+                    }
+                </article>
+            `).join("");
+        }
+
+        updateOpenState();
+        renderMyTickets();
     </script>
 </body>
 </html>
