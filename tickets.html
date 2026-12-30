@@ -19,7 +19,7 @@
 
         .topbar {
             width: 100%;
-            max-width: 1320px;
+            max-width: 1420px;
             margin: 0 auto;
             padding: 16px 20px;
             display: flex;
@@ -64,16 +64,16 @@
 
         .layout {
             width: 100%;
-            max-width: 1320px;
+            max-width: 1420px;
             margin: 0 auto;
-            padding: 24px 20px 48px;
+            padding: 22px 20px 44px;
             display: grid;
-            grid-template-columns: 240px 1fr;
+            grid-template-columns: 220px 1fr;
             gap: 20px;
             flex: 1;
         }
 
-        @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
         .sidebar {
             background: rgba(20, 20, 22, 0.82);
@@ -107,9 +107,9 @@
             background: rgba(20, 20, 22, 0.82);
             border: 1px solid #27272a;
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             backdrop-filter: blur(10px);
-            min-height: 540px;
+            min-height: 640px;
         }
 
         .panel-title { font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
@@ -129,7 +129,26 @@
             outline: none;
         }
 
-        textarea { min-height: 140px; resize: vertical; }
+        textarea { min-height: 145px; resize: vertical; }
+
+        .avatar-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            background: #0c0c0f;
+            border: 1px solid #27272a;
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .avatar-preview-row img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #52525b;
+        }
 
         .file-box {
             background: #0b0b0d;
@@ -140,11 +159,22 @@
         }
 
         .att-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .att-chip { background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 5px 10px; font-size: 0.84rem; }
+        .att-chip {
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.82rem;
+            color: #e5e5e5;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
 
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 7px;
             padding: 10px 18px;
             border-radius: 10px;
@@ -154,6 +184,7 @@
             cursor: pointer;
             background: #18181b;
             color: #fff;
+            white-space: nowrap;
         }
 
         .btn-primary { background: #ffffff; color: #050505; border-color: #ffffff; }
@@ -169,7 +200,6 @@
 
         .alert.ban { background: rgba(24, 10, 12, 0.92); border-color: #7f1d1d; color: #fecaca; }
 
-        /* قائمة التذاكر */
         .ticket-item {
             background: #0c0c0e;
             border: 1px solid #27272a;
@@ -200,16 +230,16 @@
 
         .badge.closed { color: #a1a1aa; border-color: #3f3f46; background: #141418; }
 
-        /* واجهة المحادثة داخل التذكرة */
+        /* واجهة المحادثة الموسعة */
         .chat-shell {
             display: none;
-            background: #090a0e;
+            background: #08090d;
             border: 1px solid #27272a;
             border-radius: 16px;
             overflow: hidden;
         }
 
-        .chat-shell.open { display: flex; flex-direction: column; min-height: 520px; }
+        .chat-shell.open { display: flex; flex-direction: column; min-height: 640px; }
 
         .chat-top {
             background: #11131a;
@@ -226,45 +256,78 @@
 
         .chat-messages {
             flex: 1;
-            padding: 20px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            max-height: 430px;
+            max-height: 520px;
             overflow-y: auto;
-            background: radial-gradient(circle at top center, rgba(37, 99, 235, 0.12), transparent 55%);
+            background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.05), transparent 55%);
         }
 
-        .msg-row { display: flex; flex-direction: column; max-width: 78%; gap: 4px; }
+        .msg-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: fit-content;
+            max-width: min(76%, 620px);
+        }
+
         .msg-row.user { align-self: flex-start; }
-        .msg-row.staff { align-self: flex-end; }
+        .msg-row.staff { align-self: flex-end; flex-direction: row-reverse; }
 
-        .msg-meta { font-size: 0.78rem; color: #9ca3af; display: flex; gap: 8px; align-items: center; }
+        .msg-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #52525b;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
 
+        .msg-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .msg-row.staff .msg-body { align-items: flex-end; }
+
+        .msg-meta {
+            font-size: 0.78rem;
+            color: #a1a1aa;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* فقاعة مستطيلة مدمجة */
         .bubble {
-            padding: 11px 15px;
-            border-radius: 14px;
-            line-height: 1.65;
+            display: inline-block;
+            width: fit-content;
+            max-width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            line-height: 1.55;
             white-space: pre-wrap;
-            font-size: 0.94rem;
+            word-break: break-word;
+            font-size: 0.92rem;
             border: 1px solid #27272a;
         }
 
-        .msg-row.user .bubble { background: #1d4ed8; color: #fff; border-color: #2563eb; }
-        .msg-row.staff .bubble { background: #151720; color: #f4f4f5; border-color: #3f3f46; }
+        .msg-row.user .bubble { background: #18181b; color: #f4f4f5; border-color: #3f3f46; }
+        .msg-row.staff .bubble { background: #ffffff; color: #050505; border-color: #ffffff; font-weight: 600; }
 
         .bubble img {
             display: block;
-            max-width: 260px;
-            border-radius: 10px;
-            margin-top: 8px;
+            max-width: 280px;
+            max-height: 220px;
+            border-radius: 8px;
+            margin-top: 7px;
             border: 1px solid #3f3f46;
+            object-fit: cover;
         }
 
         .chat-footer {
             background: #11131a;
             border-top: 1px solid #27272a;
-            padding: 14px 18px;
+            padding: 12px 16px;
         }
 
         .closed-banner {
@@ -274,8 +337,22 @@
             padding: 6px;
         }
 
-        .reply-form { display: flex; gap: 10px; align-items: center; }
-        .reply-form input[type="text"] { flex: 1; }
+        .reply-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .reply-form input[type="text"] { flex: 1; min-width: 200px; }
+
+        .pending-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
 
         .tab-view { display: none; }
         .tab-view.active { display: block; }
@@ -315,10 +392,9 @@
                 <div id="banText"></div>
             </div>
 
-            <!-- فتح تذكرة -->
             <section class="tab-view active" id="tab-open">
                 <h1 class="panel-title">فتح تذكرة جديدة</h1>
-                <p class="panel-sub">اختر الأداة، اكتب الوصف، وأرفق ملفاتك. مسموح بتذكرة مفتوحة واحدة فقط في نفس الوقت.</p>
+                <p class="panel-sub">اختر الأداة، اكتب يوزر أو ID دسكوردك لجلب صورتك تلقائياً، واكتب الوصف.</p>
 
                 <div class="alert" id="alreadyOpenAlert" style="display:none;">
                     لديك تذكرة مفتوحة بالفعل حالياً. يمكنك الدخول عليها من «تذاكري» ومتابعة المحادثة.
@@ -331,8 +407,15 @@
                     </div>
 
                     <div class="field">
-                        <label for="senderName">الاسم / حسابك</label>
-                        <input type="text" id="senderName" required placeholder="اكتب اسمك أو يوزرك">
+                        <label for="senderName">يوزر أو ID دسكورد</label>
+                        <input type="text" id="senderName" required placeholder="مثال: 123456789012345678 أو username">
+                        <div class="avatar-preview-row">
+                            <img id="avatarPreview" src="9TR.png" alt="Discord Avatar">
+                            <div>
+                                <div id="avatarStatus" style="font-size:0.88rem;font-weight:700;color:#fff;">صورة دسكورد التلقائية</div>
+                                <div style="font-size:0.78rem;color:#9ca3af;">إذا لم تظهر صورة الحساب (بسبب الخصوصية)، يتم استخدام 9TR.png</div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="field">
@@ -353,7 +436,6 @@
                 </form>
             </section>
 
-            <!-- تذاكري -->
             <section class="tab-view" id="tab-mine">
                 <div id="mineListView">
                     <h1 class="panel-title">تذاكري</h1>
@@ -377,7 +459,6 @@
                     </div>
 
                     <div class="chat-messages" id="chatMessages"></div>
-
                     <div class="chat-footer" id="chatFooter"></div>
                 </div>
             </section>
@@ -393,6 +474,8 @@
         const BANS_KEY = "9tr_banned_users_v2";
         const USERS_KEY = "9tr_users_v2";
         const DEVICE_KEY = "9tr_device_id_v1";
+        const STAFF_NAME = "دعم 9TR";
+        const STAFF_AVATAR = "9TR.png";
 
         const TOOLS = [
             { value: "us•er•n•am•e-toOl", label: "# us•er•n•am•e-toOl — Username Tool" },
@@ -413,16 +496,65 @@
 
         const readArr = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
         const writeArr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+        const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
-        function recordUser(name, dev) {
+        let resolvedAvatar = STAFF_AVATAR;
+        let avatarTimer = null;
+
+        async function resolveDiscordAvatar(input) {
+            const val = (input || "").trim();
+            if (!val) return STAFF_AVATAR;
+
+            const idMatch = val.match(/\d{17,20}/);
+            if (idMatch) {
+                const uid = idMatch[0];
+                try {
+                    const res = await fetch(`https://api.lanyard.rest/v1/users/${uid}`, { cache: "no-store" });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const av = data?.data?.discord_user?.avatar;
+                        if (av) {
+                            const ext = av.startsWith("a_") ? "gif" : "png";
+                            return `https://cdn.discordapp.com/avatars/${uid}/${av}.${ext}?size=128`;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            const cleanUser = val.replace(/^@/, "").split("#")[0];
+            if (cleanUser) {
+                return `https://unavatar.io/discord/${encodeURIComponent(cleanUser)}?fallback=${encodeURIComponent(location.origin + "/" + STAFF_AVATAR)}`;
+            }
+            return STAFF_AVATAR;
+        }
+
+        const senderInput = document.getElementById("senderName");
+        const avatarPreview = document.getElementById("avatarPreview");
+        const avatarStatus = document.getElementById("avatarStatus");
+
+        avatarPreview.onerror = () => { avatarPreview.src = STAFF_AVATAR; };
+
+        senderInput.addEventListener("input", () => {
+            clearTimeout(avatarTimer);
+            avatarTimer = setTimeout(async () => {
+                avatarStatus.textContent = "جاري جلب صورة دسكورد...";
+                const url = await resolveDiscordAvatar(senderInput.value);
+                resolvedAvatar = url;
+                avatarPreview.src = url;
+                avatarStatus.textContent = "تم تحديث الصورة";
+            }, 350);
+        });
+
+        function recordUser(name, dev, avatar) {
             const users = readArr(USERS_KEY);
             const idx = users.findIndex(u => u.device === dev);
             const now = new Date().toLocaleString("ar-JO");
             if (idx >= 0) {
                 if (name) users[idx].name = name;
+                if (avatar) users[idx].avatar = avatar;
                 users[idx].lastSeen = now;
             } else {
-                users.unshift({ device: dev, name: name || "مستخدم", lastSeen: now });
+                users.unshift({ device: dev, name: name || "مستخدم", avatar: avatar || STAFF_AVATAR, lastSeen: now });
             }
             writeArr(USERS_KEY, users);
         }
@@ -434,7 +566,7 @@
         }
 
         const deviceId = getDeviceId();
-        recordUser("", deviceId);
+        recordUser("", deviceId, STAFF_AVATAR);
 
         const toolSelect = document.getElementById("toolSelect");
         toolSelect.innerHTML = TOOLS.map(t => `<option value="${t.value}">${t.label}</option>`).join("");
@@ -443,6 +575,7 @@
         if (pre && TOOLS.some(t => t.value === pre)) toolSelect.value = pre;
 
         let activeTicketId = null;
+        let replyAttachments = [];
 
         function switchTab(name) {
             document.querySelectorAll(".side-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
@@ -479,18 +612,11 @@
             form.style.display = open ? "none" : "block";
         }
 
-        const attachmentsInput = document.getElementById("attachmentsInput");
-        const attachmentsPreview = document.getElementById("attachmentsPreview");
-        let parsedAttachments = [];
-
-        attachmentsInput.addEventListener("change", async () => {
-            const files = Array.from(attachmentsInput.files || []);
-            parsedAttachments = [];
-            attachmentsPreview.innerHTML = "";
-
-            for (const file of files) {
+        async function readFilesAsAttachments(fileList) {
+            const out = [];
+            for (const file of Array.from(fileList || [])) {
                 if (file.size > 2 * 1024 * 1024) {
-                    attachmentsPreview.innerHTML += `<span class="att-chip">${file.name} (أكبر من 2MB)</span>`;
+                    out.push({ name: `${file.name} (أكبر من 2MB)`, isImg: false, dataUrl: "" });
                     continue;
                 }
                 const dataUrl = await new Promise(resolve => {
@@ -499,25 +625,37 @@
                     r.readAsDataURL(file);
                 });
                 const isImg = file.type.startsWith("image/");
-                parsedAttachments.push({ name: file.name, isImg, dataUrl: isImg ? dataUrl : "" });
-                attachmentsPreview.innerHTML += `<span class="att-chip">${file.name}</span>`;
+                out.push({ name: file.name, isImg, dataUrl: isImg ? dataUrl : "" });
             }
+            return out;
+        }
+
+        const attachmentsInput = document.getElementById("attachmentsInput");
+        const attachmentsPreview = document.getElementById("attachmentsPreview");
+        let parsedAttachments = [];
+
+        attachmentsInput.addEventListener("change", async () => {
+            parsedAttachments = await readFilesAsAttachments(attachmentsInput.files);
+            attachmentsPreview.innerHTML = parsedAttachments.map(a => `<span class="att-chip">${esc(a.name)}</span>`).join("");
         });
 
-        document.getElementById("ticketForm").addEventListener("submit", (e) => {
+        document.getElementById("ticketForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             if (hasOpenTicket() || getBan("", deviceId)) return updateOpenState();
 
-            const sender = document.getElementById("senderName").value.trim();
+            const sender = senderInput.value.trim();
             if (getBan(sender, deviceId)) return updateOpenState();
 
-            recordUser(sender, deviceId);
+            const avatar = await resolveDiscordAvatar(sender);
+            recordUser(sender, deviceId, avatar);
+
             const now = new Date().toLocaleString("ar-JO");
             const desc = document.getElementById("ticketDesc").value.trim();
             const newTicket = {
                 id: Math.floor(1000 + Math.random() * 9000),
                 tool: toolSelect.value,
                 sender,
+                senderAvatar: avatar,
                 device: deviceId,
                 desc,
                 status: "مفتوحة",
@@ -526,6 +664,7 @@
                     {
                         role: "user",
                         author: sender,
+                        avatar,
                         text: desc,
                         attachments: parsedAttachments,
                         time: now
@@ -540,6 +679,7 @@
             e.target.reset();
             parsedAttachments = [];
             attachmentsPreview.innerHTML = "";
+            avatarPreview.src = STAFF_AVATAR;
             activeTicketId = newTicket.id;
             switchTab("mine");
         });
@@ -555,26 +695,28 @@
 
             box.innerHTML = list.map(t => `
                 <div class="ticket-item" onclick="openChat(${t.id})">
-                    <div>
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <img src="${esc(t.senderAvatar || STAFF_AVATAR)}" onerror="this.src='${STAFF_AVATAR}'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid #3f3f46;">
+                        <div>
                             <strong>#${t.id}</strong>
-                            <span class="badge"># ${t.tool}</span>
+                            <span class="badge"># ${esc(t.tool)}</span>
+                            <div style="color:#9ca3af;font-size:0.84rem;margin-top:2px;">${esc(t.sender)} • ${esc(t.createdAt)}</div>
                         </div>
-                        <div style="color:#9ca3af;font-size:0.84rem;margin-top:4px;">${t.createdAt}</div>
                     </div>
-                    <span class="badge ${t.status === "مغلقة" ? "closed" : ""}">${t.status || "مفتوحة"}</span>
+                    <span class="badge ${t.status === "مغلقة" ? "closed" : ""}">${esc(t.status || "مفتوحة")}</span>
                 </div>
             `).join("");
         }
 
         window.openChat = (id) => {
             activeTicketId = id;
+            replyAttachments = [];
             const tickets = readArr(TICKETS_KEY);
             const t = tickets.find(x => x.id === id);
             if (!t) return;
 
             if (!Array.isArray(t.messages) || !t.messages.length) {
-                t.messages = [{ role: "user", author: t.sender, text: t.desc, attachments: t.attachments || [], time: t.createdAt }];
+                t.messages = [{ role: "user", author: t.sender, avatar: t.senderAvatar || STAFF_AVATAR, text: t.desc, attachments: t.attachments || [], time: t.createdAt }];
             }
 
             document.getElementById("mineListView").style.display = "none";
@@ -601,25 +743,33 @@
             };
 
             const msgsEl = document.getElementById("chatMessages");
-            msgsEl.innerHTML = t.messages.map(m => `
-                <div class="msg-row ${m.role === "staff" ? "staff" : "user"}">
-                    <div class="msg-meta">
-                        <strong>${m.author || (m.role === "staff" ? "الدعم 9TR" : t.sender)}</strong>
-                        <span>${m.time || ""}</span>
+            msgsEl.innerHTML = t.messages.map(m => {
+                const isStaff = m.role === "staff";
+                const author = isStaff ? STAFF_NAME : (m.author || t.sender);
+                const av = isStaff ? STAFF_AVATAR : (m.avatar || t.senderAvatar || STAFF_AVATAR);
+                return `
+                    <div class="msg-row ${isStaff ? "staff" : "user"}">
+                        <img class="msg-avatar" src="${esc(av)}" onerror="this.src='${STAFF_AVATAR}'" alt="${esc(author)}">
+                        <div class="msg-body">
+                            <div class="msg-meta">
+                                <strong>${esc(author)}</strong>
+                                <span>${esc(m.time || "")}</span>
+                            </div>
+                            <div class="bubble">
+                                ${m.text ? esc(m.text) : ""}
+                                ${
+                                    m.attachments && m.attachments.length
+                                        ? m.attachments.map(a => a.isImg
+                                            ? `<img src="${a.dataUrl}" alt="${esc(a.name)}">`
+                                            : `<div class="att-chip" style="margin-top:6px;">${esc(a.name)}</div>`
+                                        ).join("")
+                                        : ""
+                                }
+                            </div>
+                        </div>
                     </div>
-                    <div class="bubble">
-                        ${String(m.text || "").replace(/</g, "&lt;")}
-                        ${
-                            m.attachments && m.attachments.length
-                                ? m.attachments.map(a => a.isImg
-                                    ? `<img src="${a.dataUrl}" alt="${a.name}">`
-                                    : `<div class="att-chip" style="margin-top:6px;">${a.name}</div>`
-                                ).join("")
-                                : ""
-                        }
-                    </div>
-                </div>
-            `).join("");
+                `;
+            }).join("");
             msgsEl.scrollTop = msgsEl.scrollHeight;
 
             const footer = document.getElementById("chatFooter");
@@ -627,24 +777,50 @@
                 footer.innerHTML = `<div class="closed-banner">🔒 هذه التذكرة مغلقة يمكنك إعادة فتحها من الزر بالأعلى</div>`;
             } else {
                 footer.innerHTML = `
+                    <div class="pending-bar" id="replyPendingBar"></div>
                     <form class="reply-form" id="replyForm">
-                        <input type="text" id="replyInput" required placeholder="اكتب رسالتك هنا...">
+                        <input type="file" id="replyFileInput" multiple accept="image/*,.rar,.zip,.txt,.log,.pdf" style="display:none;">
+                        <button type="button" class="btn" id="replyAttachBtn">📎 إرفاق صورة</button>
+                        <input type="text" id="replyInput" placeholder="اكتب رسالتك هنا...">
                         <button type="submit" class="btn btn-primary">إرسال</button>
                     </form>
                 `;
+
+                const fileInp = document.getElementById("replyFileInput");
+                const pendingBar = document.getElementById("replyPendingBar");
+
+                document.getElementById("replyAttachBtn").addEventListener("click", () => fileInp.click());
+                fileInp.addEventListener("change", async () => {
+                    replyAttachments = await readFilesAsAttachments(fileInp.files);
+                    pendingBar.innerHTML = replyAttachments.map((a, idx) => `
+                        <span class="att-chip">${esc(a.name)} <button type="button" onclick="removeReplyAtt(${idx})" style="background:none;border:none;color:#fca5a5;cursor:pointer;">×</button></span>
+                    `).join("");
+                });
+
+                window.removeReplyAtt = (idx) => {
+                    replyAttachments.splice(idx, 1);
+                    pendingBar.innerHTML = replyAttachments.map((a, i) => `
+                        <span class="att-chip">${esc(a.name)} <button type="button" onclick="removeReplyAtt(${i})" style="background:none;border:none;color:#fca5a5;cursor:pointer;">×</button></span>
+                    `).join("");
+                };
+
                 document.getElementById("replyForm").addEventListener("submit", (e) => {
                     e.preventDefault();
                     const inp = document.getElementById("replyInput");
                     const txt = inp.value.trim();
-                    if (!txt) return;
+                    if (!txt && !replyAttachments.length) return;
+
                     const arr = readArr(TICKETS_KEY);
                     const item = arr.find(x => x.id === id);
                     if (!item || item.status === "مغلقة") return;
+
                     item.messages = item.messages || [];
                     item.messages.push({
                         role: "user",
                         author: item.sender,
+                        avatar: item.senderAvatar || STAFF_AVATAR,
                         text: txt,
+                        attachments: replyAttachments,
                         time: new Date().toLocaleString("ar-JO")
                     });
                     writeArr(TICKETS_KEY, arr);
