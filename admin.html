@@ -3,347 +3,386 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | ADMIN CONTROL</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <title>9TR | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg: #040407;
-            --surface: rgba(13, 10, 24, 0.86);
-            --surface-2: rgba(23, 18, 42, 0.92);
-            --border: rgba(168, 85, 247, 0.34);
-            --cyan: #22d3ee;
-            --purple: #a855f7;
-            --gold: #fbbf24;
-            --danger: #f43f5e;
-            --ok: #34d399;
-            --text: #f8fafc;
-            --muted: #94a3b8;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
         body {
+            background-color: #050505;
+            color: #e5e5e5;
             min-height: 100vh;
-            color: var(--text);
-            background:
-                radial-gradient(900px 420px at 12% -5%, rgba(168, 85, 247, 0.28), transparent 60%),
-                radial-gradient(780px 380px at 88% 0%, rgba(34, 211, 238, 0.20), transparent 60%),
-                radial-gradient(500px 320px at 50% 100%, rgba(251, 191, 36, 0.08), transparent 65%),
-                var(--bg);
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
-        /* Navbar */
-        .nav {
-            position: sticky; top: 0; z-index: 40;
-            backdrop-filter: blur(16px);
-            background: rgba(6, 5, 13, 0.82);
-            border-bottom: 1px solid var(--border);
-            padding: 13px 24px;
-            display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-        }
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
-        .emblem {
-            width: 44px; height: 44px; border-radius: 14px;
-            display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; letter-spacing: 0.6px;
-            color: #050509;
-            background: linear-gradient(135deg, var(--gold) 0%, var(--purple) 52%, var(--cyan) 100%);
-            box-shadow: 0 0 26px rgba(168, 85, 247, 0.45), 0 0 14px rgba(34, 211, 238, 0.3);
-        }
-        .brand-title { font-weight: 900; font-size: 1.08rem; line-height: 1.1; }
-        .brand-sub { font-size: 0.72rem; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
-        .links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .links a {
-            text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.92rem;
-            padding: 8px 14px; border-radius: 11px; border: 1px solid transparent; transition: 0.2s;
-        }
-        .links a:hover { color: var(--text); background: var(--surface-2); }
-        .links a.active {
-            color: var(--cyan);
-            background: rgba(34, 211, 238, 0.09);
-            border-color: rgba(34, 211, 238, 0.35);
+        .topbar {
+            width: 100%;
+            max-width: 1050px;
+            padding: 18px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
 
-        /* Layout */
-        .wrap { max-width: 1180px; margin: 0 auto; padding: 30px 20px 72px; }
+        .top-btn {
+            background: rgba(20, 20, 22, 0.85);
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            padding: 9px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
 
-        /* Login Gate */
-        .gate {
-            min-height: calc(100vh - 140px);
-            display: grid; place-items: center;
+        .top-btn:hover {
+            border-color: #ffffff;
+            background: #27272a;
         }
-        .gate-card {
-            width: min(440px, 100%);
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 26px;
-            padding: 34px 28px;
-            text-align: center;
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        }
-        .gate-card h1 { font-size: 1.65rem; font-weight: 900; margin-top: 14px; }
-        .gate-card p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; line-height: 1.65; }
-        .input-group { position: relative; margin: 20px 0 14px; }
-        .input {
-            width: 100%; padding: 13px 16px; border-radius: 14px;
-            background: rgba(4, 4, 9, 0.92); color: var(--text);
-            border: 1px solid rgba(168, 85, 247, 0.42); font-size: 0.98rem; outline: none; text-align: center;
-            transition: 0.2s;
-        }
-        .input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16); }
 
-        /* Dashboard */
-        .hero {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(13, 10, 24, 0.92) 45%, rgba(34, 211, 238, 0.12));
-            border: 1px solid var(--border);
-            border-radius: 26px;
-            padding: 26px 28px;
-            display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
-            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            padding: 28px 20px 50px;
         }
-        .hero-tag {
-            display: inline-flex; align-items: center; gap: 8px;
-            font-size: 0.78rem; font-weight: 800; color: var(--gold);
-            background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35);
-            padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
-        }
-        .hero h1 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 900; }
-        .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
-        .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-        .stats {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px; margin-top: 20px;
-        }
-        .stat {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-            padding: 20px 22px; position: relative; overflow: hidden;
-        }
-        .stat::after {
-            content: ""; position: absolute; inset: auto 0 0 0; height: 3px;
-            background: linear-gradient(90deg, var(--purple), var(--cyan), var(--gold));
-        }
-        .stat-label { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
-        .stat-val { font-size: 2.05rem; font-weight: 900; margin-top: 6px; color: var(--text); }
-        .stat-note { font-size: 0.78rem; color: var(--cyan); margin-top: 4px; font-weight: 700; }
-
-        .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-top: 22px; }
-        @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
 
         .panel {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-            padding: 22px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+            background: rgba(20, 20, 22, 0.82);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
         }
-        .panel-head {
-            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-            padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        }
-        .panel-title { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-        .dot.gold { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
 
-        .list { display: grid; gap: 12px; max-height: 520px; overflow-y: auto; padding-left: 4px; }
-        .item {
-            background: rgba(6, 5, 13, 0.75);
-            border: 1px solid rgba(168, 85, 247, 0.24);
-            border-radius: 18px; padding: 15px 16px;
-            display: grid; gap: 8px; transition: border-color 0.18s;
+        .login-box {
+            max-width: 420px;
+            margin: 60px auto;
+            text-align: center;
         }
-        .item:hover { border-color: rgba(34, 211, 238, 0.5); }
-        .item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .tool-pill {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr;
-            font-size: 0.82rem; font-weight: 800; color: var(--cyan);
-            background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.28);
-            padding: 3px 10px; border-radius: 999px;
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff30;
+            margin-bottom: 14px;
         }
-        .status-pill {
-            font-size: 0.76rem; font-weight: 800; color: var(--ok);
-            background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3);
-            padding: 2px 9px; border-radius: 999px;
+
+        input, select {
+            width: 100%;
+            background: #0b0b0d;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 0.95rem;
+            outline: none;
         }
-        .meta { color: var(--muted); font-size: 0.82rem; }
-        .msg { font-size: 0.92rem; line-height: 1.65; color: #e2e8f0; }
 
         .btn {
-            border: none; border-radius: 12px; padding: 10px 15px;
-            font-weight: 800; font-size: 0.88rem; cursor: pointer; transition: 0.18s;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
         }
-        .btn:hover { transform: translateY(-1px); }
-        .btn-primary { background: linear-gradient(135deg, var(--purple), var(--cyan)); color: #050509; }
-        .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-        .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.38); }
-        .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
 
-        .err { color: #fda4af; font-size: 0.86rem; font-weight: 700; min-height: 20px; }
-        .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.92rem; }
+        .btn-primary {
+            background: #ffffff;
+            color: #050505;
+        }
+
+        .btn-ghost {
+            background: #18181b;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+        }
+
+        .btn-danger {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: rgba(20, 20, 22, 0.85);
+            border: 1px solid #27272a;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .stat .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat .lbl {
+            color: #9ca3af;
+            font-size: 0.88rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .row {
+            background: #0d0d10;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .ban-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .ban-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            color: #52525b;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid #18181b;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+        }
     </style>
 </head>
 <body>
-<nav class="nav">
-    <a class="brand" href="index.html">
-        <div class="emblem">9TR</div>
-        <div>
-            <div class="brand-title">9TR SUITE</div>
-            <div class="brand-sub">ADMIN CONSOLE</div>
+
+    <div class="topbar">
+        <a href="tickets.html" class="top-btn">الدعم الفني</a>
+        <div style="display:flex;gap:8px;">
+            <a href="index.html" class="top-btn">الأدوات</a>
+            <button type="button" class="top-btn" id="lockTopBtn" style="display:none;">قفل</button>
         </div>
-    </a>
-    <div class="links">
-        <a href="index.html">الأدوات</a>
-        <a href="username.html">Username</a>
-        <a href="tickets.html">فتح تكت</a>
-        <a href="admin.html" class="active">الأدمن</a>
     </div>
-</nav>
 
-<main class="wrap" id="gateView">
-    <section class="gate">
-        <div class="gate-card">
-            <div class="emblem" style="width:62px;height:62px;border-radius:18px;font-size:1.3rem;margin:0 auto;">9TR</div>
-            <h1>لوحة تحكم 9TR</h1>
-            <p>دخول الإدارة لمراقبة التذاكر وسجل التحميلات. باسورد فك الضغط الافتراضي للحزم: <strong style="color:var(--gold);">@9TR</strong></p>
-            <div class="input-group">
-                <input type="password" class="input" id="passInput" placeholder="أدخل باسورد الأدمن">
+    <div class="container" id="loginWrap">
+        <section class="panel login-box">
+            <img src="9TR.png" alt="9TR Logo" class="logo">
+            <h1 style="color:#fff;margin-bottom:6px;">دخول الأدمن</h1>
+            <p style="color:#9ca3af;margin-bottom:16px;">أدخل كلمة المرور لإدارة التذاكر والباند</p>
+            <input type="password" id="passInput" placeholder="كلمة المرور">
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;" id="loginBtn">دخول</button>
+            <p id="errText" style="color:#fca5a5;margin-top:10px;font-size:0.9rem;"></p>
+        </section>
+    </div>
+
+    <div class="container" id="dashWrap" style="display:none;">
+        <section class="stats">
+            <div class="stat">
+                <div class="num" id="statTickets">0</div>
+                <div class="lbl">التذاكر</div>
             </div>
-            <button type="button" class="btn btn-primary" style="width:100%;padding:12px;" id="unlockBtn">فتح اللوحة</button>
-            <div class="err" id="errMsg" style="margin-top:10px;"></div>
-        </div>
-    </section>
-</main>
-
-<main class="wrap" id="dashView" style="display:none;">
-    <section class="hero">
-        <div>
-            <div class="hero-tag">● 9TR ADMIN ACTIVE</div>
-            <h1>إدارة <span>التذاكر والنشاط</span></h1>
-            <p>متابعة طلبات الدعم الفني، روابط MediaFire المفتوحة، وسجل العمليات المحلية.</p>
-        </div>
-        <div class="hero-actions">
-            <button type="button" class="btn btn-ghost" id="refreshBtn">تحديث</button>
-            <button type="button" class="btn btn-danger" id="lockBtn">قفل اللوحة</button>
-        </div>
-    </section>
-
-    <section class="stats">
-        <div class="stat">
-            <div class="stat-label">التذاكر المفتوحة</div>
-            <div class="stat-val" id="sTickets">0</div>
-            <div class="stat-note">دعم فني</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">فتح روابط RAR</div>
-            <div class="stat-val" id="sDownloads">0</div>
-            <div class="stat-note">MediaFire (@9TR)</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">إجمالي السجلات</div>
-            <div class="stat-val" id="sLogs">0</div>
-            <div class="stat-note">آخر 100 حدث</div>
-        </div>
-    </section>
-
-    <section class="grid-2">
-        <div class="panel">
-            <div class="panel-head">
-                <div class="panel-title"><span class="dot gold"></span> التذاكر المفتوحة</div>
-                <button type="button" class="btn btn-danger btn-sm" id="wipeTickets">مسح الكل</button>
+            <div class="stat">
+                <div class="num" id="statBans">0</div>
+                <div class="lbl">المحظورون (Ban)</div>
             </div>
-            <div class="list" id="ticketsBox"></div>
-        </div>
+        </section>
 
-        <div class="panel">
-            <div class="panel-head">
-                <div class="panel-title"><span class="dot"></span> سجل التحميلات والنشاط</div>
-                <button type="button" class="btn btn-danger btn-sm" id="wipeLogs">مسح السجل</button>
+        <section class="panel">
+            <h2 style="color:#fff;margin-bottom:12px;">باند مستخدم / جهاز</h2>
+            <div class="ban-form">
+                <input type="text" id="banTarget" placeholder="اسم المستخدم أو Device ID (مثال: DEV-...)">
+                <input type="text" id="banReason" placeholder="سبب الباند (اختياري)">
+                <button type="button" class="btn btn-danger" id="addBanBtn">تطبيق الباند</button>
             </div>
-            <div class="list" id="logsBox"></div>
+            <div id="bansList"></div>
+        </section>
+
+        <div class="grid-2">
+            <section class="panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <h2 style="color:#fff;">التذاكر المفتوحة</h2>
+                    <button type="button" class="btn btn-ghost" id="clearTicketsBtn">مسح الكل</button>
+                </div>
+                <div id="ticketsBox"></div>
+            </section>
         </div>
-    </section>
-</main>
+    </div>
 
-<script src="shared-9tr.js"></script>
-<script>
-    const ADMIN_PASS = "@9TR";
-    const TICKETS_KEY = "9tr_tickets_clean_v1";
-    const LOGS_KEY = "9tr_activity_logs_v1";
+    <footer>
+        &copy; 2026 9TR — جميع الحقوق محفوظة
+    </footer>
 
-    const gateView = document.getElementById("gateView");
-    const dashView = document.getElementById("dashView");
-    const passInput = document.getElementById("passInput");
-    const errMsg = document.getElementById("errMsg");
+    <script>
+        const ADMIN_PASS = "@9TR";
+        const TICKETS_KEY = "9tr_tickets_v2";
+        const BANS_KEY = "9tr_banned_users_v2";
 
-    const loadArr = key => {
-        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
-    };
+        const loginWrap = document.getElementById("loginWrap");
+        const dashWrap = document.getElementById("dashWrap");
+        const lockTopBtn = document.getElementById("lockTopBtn");
 
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-
-    function renderAll() {
-        const tickets = loadArr(TICKETS_KEY);
-        const logs = loadArr(LOGS_KEY);
-        const dlCount = logs.filter(x => x.action === "RAR_OPEN").length;
-
-        sTickets.textContent = tickets.length;
-        sDownloads.textContent = dlCount;
-        sLogs.textContent = logs.length;
-
-        ticketsBox.innerHTML = tickets.length
-            ? tickets.map((t, i) => `
-                <article class="item">
-                    <div class="item-top">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <strong>#${esc(t.id)}</strong>
-                            <span class="tool-pill">${esc(t.tool)}</span>
-                            <span class="status-pill">مفتوحة</span>
-                        </div>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="removeTicket(${i})">حذف</button>
-                    </div>
-                    <div class="meta">${esc(t.issue)} • <strong>${esc(t.user)}</strong> • ${esc(t.time)}</div>
-                    <div class="msg">${esc(t.details)}</div>
-                </article>
-            `).join("")
-            : `<div class="empty">لا توجد تذاكر مفتوحة حالياً.</div>`;
-
-        logsBox.innerHTML = logs.length
-            ? logs.map(l => `
-                <article class="item">
-                    <div class="item-top">
-                        <span class="tool-pill">${esc(l.action)}</span>
-                        <span class="meta">${esc(l.time)}</span>
-                    </div>
-                    <div class="msg" style="font-family:ui-monospace,monospace;direction:ltr;text-align:left;font-size:0.84rem;color:#cbd5e1;">${esc(l.detail)}</div>
-                </article>
-            `).join("")
-            : `<div class="empty">لا توجد سجلات بعد.</div>`;
-    }
-
-    window.removeTicket = idx => {
-        const tickets = loadArr(TICKETS_KEY);
-        tickets.splice(idx, 1);
-        localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets));
-        renderAll();
-    };
-
-    function unlock() {
-        if (passInput.value === ADMIN_PASS) {
-            errMsg.textContent = "";
-            gateView.style.display = "none";
-            dashView.style.display = "block";
-            renderAll();
-        } else {
-            errMsg.textContent = "الباسورد غير صحيح.";
+        function readArr(key) {
+            try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
         }
-    }
 
-    unlockBtn.addEventListener("click", unlock);
-    passInput.addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
-    refreshBtn.addEventListener("click", renderAll);
-    lockBtn.addEventListener("click", () => {
-        passInput.value = "";
-        dashView.style.display = "none";
-        gateView.style.display = "block";
-    });
-    wipeTickets.addEventListener("click", () => { localStorage.setItem(TICKETS_KEY, "[]"); renderAll(); });
-    wipeLogs.addEventListener("click", () => { localStorage.setItem(LOGS_KEY, "[]"); renderAll(); });
-</script>
+        function writeArr(key, val) {
+            localStorage.setItem(key, JSON.stringify(val));
+        }
+
+        function renderAdmin() {
+            const tickets = readArr(TICKETS_KEY);
+            const bans = readArr(BANS_KEY);
+
+            document.getElementById("statTickets").textContent = tickets.length;
+            document.getElementById("statBans").textContent = bans.length;
+
+            const bansBox = document.getElementById("bansList");
+            bansBox.innerHTML = bans.length
+                ? bans.map((b, i) => `
+                    <div class="row">
+                        <div>
+                            <span class="badge">BAN</span>
+                            <strong style="margin-right:6px;">${b.target}</strong>
+                            <div style="color:#9ca3af;font-size:0.85rem;">${b.reason || "بدون سبب"} • ${b.date}</div>
+                        </div>
+                        <button type="button" class="btn btn-ghost" onclick="removeBan(${i})">فك الباند</button>
+                    </div>
+                `).join("")
+                : `<p style="color:#9ca3af;">لا يوجد مستخدمون محظورون.</p>`;
+
+            const ticketsBox = document.getElementById("ticketsBox");
+            ticketsBox.innerHTML = tickets.length
+                ? tickets.map((t, i) => `
+                    <div class="row">
+                        <div style="max-width:75%;">
+                            <div><strong>#${t.id}</strong> <span class="badge"># ${t.tool}</span></div>
+                            <div style="color:#9ca3af;font-size:0.85rem;margin:4px 0;">${t.sender} • ${t.device || "-"} • ${t.createdAt}</div>
+                            <div style="white-space:pre-wrap;">${t.desc}</div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:6px;">
+                            <button type="button" class="btn btn-danger" onclick="banFromTicket(${i})">باند</button>
+                            <button type="button" class="btn btn-ghost" onclick="deleteTicket(${i})">حذف</button>
+                        </div>
+                    </div>
+                `).join("")
+                : `<p style="color:#9ca3af;">لا توجد تذاكر.</p>`;
+        }
+
+        window.removeBan = (idx) => {
+            const bans = readArr(BANS_KEY);
+            bans.splice(idx, 1);
+            writeArr(BANS_KEY, bans);
+            renderAdmin();
+        };
+
+        window.deleteTicket = (idx) => {
+            const tickets = readArr(TICKETS_KEY);
+            tickets.splice(idx, 1);
+            writeArr(TICKETS_KEY, tickets);
+            renderAdmin();
+        };
+
+        window.banFromTicket = (idx) => {
+            const tickets = readArr(TICKETS_KEY);
+            const t = tickets[idx];
+            if (!t) return;
+            const bans = readArr(BANS_KEY);
+            bans.unshift({
+                target: t.sender,
+                device: t.device || "",
+                reason: `باند من التذكرة #${t.id}`,
+                date: new Date().toLocaleString("ar-JO")
+            });
+            writeArr(BANS_KEY, bans);
+            renderAdmin();
+        };
+
+        document.getElementById("addBanBtn").addEventListener("click", () => {
+            const target = document.getElementById("banTarget").value.trim();
+            if (!target) return;
+            const reason = document.getElementById("banReason").value.trim();
+            const bans = readArr(BANS_KEY);
+            bans.unshift({
+                target,
+                device: target.startsWith("DEV-") ? target : "",
+                reason,
+                date: new Date().toLocaleString("ar-JO")
+            });
+            writeArr(BANS_KEY, bans);
+            document.getElementById("banTarget").value = "";
+            document.getElementById("banReason").value = "";
+            renderAdmin();
+        });
+
+        document.getElementById("clearTicketsBtn").addEventListener("click", () => {
+            writeArr(TICKETS_KEY, []);
+            renderAdmin();
+        });
+
+        function tryLogin() {
+            const val = document.getElementById("passInput").value;
+            if (val === ADMIN_PASS) {
+                loginWrap.style.display = "none";
+                dashWrap.style.display = "block";
+                lockTopBtn.style.display = "inline-block";
+                renderAdmin();
+            } else {
+                document.getElementById("errText").textContent = "كلمة المرور غير صحيحة.";
+            }
+        }
+
+        document.getElementById("loginBtn").addEventListener("click", tryLogin);
+        document.getElementById("passInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") tryLogin();
+        });
+
+        lockTopBtn.addEventListener("click", () => {
+            document.getElementById("passInput").value = "";
+            dashWrap.style.display = "none";
+            lockTopBtn.style.display = "none";
+            loginWrap.style.display = "block";
+        });
+    </script>
 </body>
 </html>
