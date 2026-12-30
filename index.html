@@ -1,455 +1,267 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | أدوات السيرفر</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selva Store — الرئيسية</title>
+  <style>
+    :root {
+      --bg: #09090f;
+      --surface: #12121d;
+      --surface-2: #191928;
+      --text: #f3f4f8;
+      --muted: #9aa0b4;
+      --purple: #8b5cf6;
+      --cyan: #22d3ee;
+      --gold: #f5c451;
+      --border: rgba(255, 255, 255, 0.08);
+    }
 
-        body {
-            background-color: #050505;
-            color: #e5e5e5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .topbar {
-            width: 100%;
-            max-width: 1060px;
-            padding: 18px 20px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
 
-        .top-btn {
-            background: rgba(20, 20, 22, 0.85);
-            color: #ffffff;
-            border: 1px solid #3f3f46;
-            padding: 9px 18px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: 0.25s;
-        }
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
 
-        .top-btn:hover {
-            border-color: #ffffff;
-            background: #27272a;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 9, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 1060px;
-            padding: 32px 20px 40px;
-            text-align: center;
-        }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
 
-        .header {
-            margin-bottom: 44px;
-        }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
 
-        .logo {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #ffffff30;
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
-            margin-bottom: 20px;
-        }
+    .brand span {
+      color: var(--cyan);
+    }
 
-        .server-name {
-            font-size: 2.8rem;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-        }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
 
-        .subtitle {
-            color: #9ca3af;
-            font-size: 1.1rem;
-            margin-top: 8px;
-        }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
 
-        /* شبكة الأدوات بأسلوب الكرت المرجعي */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
-            margin-bottom: 50px;
-        }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
 
-        .tool-card {
-            background: rgba(16, 16, 19, 0.92);
-            border: 1px solid #27272a;
-            border-radius: 20px;
-            padding: 14px;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            backdrop-filter: blur(10px);
-            text-align: right;
-        }
+    .hero {
+      padding: 84px 0 56px;
+      text-align: center;
+    }
 
-        .tool-card:hover {
-            transform: translateY(-6px);
-            border-color: #ffffff60;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 15px rgba(255, 255, 255, 0.08);
-        }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      background: rgba(245, 196, 81, 0.1);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      margin-bottom: 20px;
+    }
 
-        .thumb-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 11;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #0a0a0c;
-            border: 1px solid #27272a;
-            margin-bottom: 16px;
-        }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
 
-        .thumb-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
 
-        .pill-free {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: rgba(16, 185, 129, 0.22);
-            color: #34d399;
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            backdrop-filter: blur(6px);
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            padding: 3px 10px;
-            border-radius: 999px;
-            direction: ltr;
-        }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        .pill-tag {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(9, 9, 11, 0.82);
-            color: #e5e5e5;
-            border: 1px solid #3f3f46;
-            backdrop-filter: blur(6px);
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            direction: ltr;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
 
-        .tool-body {
-            padding: 0 6px 14px;
-        }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
-        .tool-title {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            direction: ltr;
-            text-align: left;
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      color: #09090f;
+      border: none;
+    }
 
-        .tool-desc {
-            color: #a1a1aa;
-            font-size: 0.92rem;
-            line-height: 1.55;
-        }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            padding: 13px 20px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.98rem;
-            letter-spacing: 0.4px;
-            transition: 0.25s;
-            cursor: pointer;
-            border: none;
-        }
+    .section {
+      padding: 36px 0 72px;
+    }
 
-        .btn-primary {
-            background-color: #e5e5e5;
-            color: #050505;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
 
-        .btn-primary:hover {
-            background-color: #ffffff;
-            box-shadow: 0 0 16px rgba(255, 255, 255, 0.28);
-        }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.2s ease;
+    }
 
-        .btn-secondary {
-            background-color: #18181b;
-            color: #ffffff;
-            border: 1px solid #3f3f46;
-            width: auto;
-            padding: 10px 18px;
-        }
+    .card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+    }
 
-        .btn-secondary:hover {
-            border-color: #ffffff;
-            background-color: #27272a;
-        }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
 
-        .discord-btn {
-            display: inline-block;
-            background: #18181b;
-            color: #ffffff;
-            border: 1px solid #3f3f46;
-            padding: 12px 35px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
-            margin-bottom: 30px;
-        }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
 
-        .discord-btn:hover {
-            border-color: #ffffff;
-            background: #27272a;
-        }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
 
-        footer {
-            color: #52525b;
-            font-size: 0.9rem;
-            padding: 20px;
-            border-top: 1px solid #18181b;
-            width: 100%;
-            text-align: center;
-            margin-top: auto;
-        }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            z-index: 50;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-box {
-            width: min(440px, 100%);
-            background: #141416;
-            border: 1px solid #3f3f46;
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-        }
-
-        .pass-row {
-            margin: 16px 0 20px;
-            background: #09090b;
-            border: 1px dashed #71717a;
-            border-radius: 10px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .pass-row code {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #ffffff;
-            direction: ltr;
-        }
-
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-        }
-    </style>
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-        <header class="header">
-            <img src="9TR.png" alt="9TR Logo" class="logo">
-            <h1 class="server-name">9TR</h1>
-            <p class="subtitle">الموقع الرسمي لأدوات سيرفر 9TR — اختر الأداة التي تريدها</p>
-        </header>
-
-        <section class="tools-grid">
-            <!-- Username Tool -->
-            <div class="tool-card">
-                <div>
-                    <div class="thumb-wrap">
-                        <img src="tool-username.png" alt="Username Tool" onerror="this.src='9TR.png'">
-                        <span class="pill-free">WEB</span>
-                        <span class="pill-tag"># us·er·n·am·e-toOl</span>
-                    </div>
-                    <div class="tool-body">
-                        <h2 class="tool-title">USERNAME TOOL</h2>
-                        <p class="tool-desc">أداة فحص وتوليد أسماء المستخدمين مباشرة داخل الموقع بدون تحميل.</p>
-                    </div>
-                </div>
-                <a href="username.html" class="btn btn-primary">OPEN TOOL</a>
-            </div>
-
-            <!-- Nuke Tool -->
-            <div class="tool-card">
-                <div>
-                    <div class="thumb-wrap">
-                        <img src="tool-nuke.png" alt="Nuke Tool" onerror="this.src='9TR.png'">
-                        <span class="pill-free">FREE</span>
-                        <span class="pill-tag"># nu-ke-toOl</span>
-                    </div>
-                    <div class="tool-body">
-                        <h2 class="tool-title">NUKE TOOL</h2>
-                        <p class="tool-desc">أداة إدارة وتنظيف السيرفرات بسرعة عالية (9TR_Nuker.rar).</p>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary" data-name="Nuke Tool" data-url="https://www.mediafire.com/file/ltpv5nbf1agojw7/9TR_Nuker.rar/file">DOWNLOAD NOW</button>
-            </div>
-
-            <!-- Copy Tool -->
-            <div class="tool-card">
-                <div>
-                    <div class="thumb-wrap">
-                        <img src="tool-copy.png" alt="Copy Tool" onerror="this.src='9TR.png'">
-                        <span class="pill-free">FREE</span>
-                        <span class="pill-tag"># cOpy-toOl</span>
-                    </div>
-                    <div class="tool-body">
-                        <h2 class="tool-title">COPY TOOL</h2>
-                        <p class="tool-desc">أداة نسخ إعدادات، رتب، ورومات السيرفرات بشكل مرتب (9TR_Cloner.rar).</p>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary" data-name="Copy Tool" data-url="https://www.mediafire.com/file/n2yutrgvifdtpez/9TR_Cloner.rar/file">DOWNLOAD NOW</button>
-            </div>
-
-            <!-- Token Login -->
-            <div class="tool-card">
-                <div>
-                    <div class="thumb-wrap">
-                        <img src="tool-token.png" alt="Token Login" onerror="this.src='9TR.png'">
-                        <span class="pill-free">FREE</span>
-                        <span class="pill-tag"># t0k-en-l0g1n</span>
-                    </div>
-                    <div class="tool-body">
-                        <h2 class="tool-title">TOKEN LOGIN</h2>
-                        <p class="tool-desc">أداة الدخول عبر التوكن بشكل سريع (9TR_Token_Login.rar).</p>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary" data-name="Token Login" data-url="https://www.mediafire.com/file/jimvbkwtt0ow651/9TR_Token_Login.rar/file">DOWNLOAD NOW</button>
-            </div>
-
-            <!-- Server Renamer -->
-            <div class="tool-card">
-                <div>
-                    <div class="thumb-wrap">
-                        <img src="tool-renamer.png" alt="Server Renamer" onerror="this.src='9TR.png'">
-                        <span class="pill-free">FREE</span>
-                        <span class="pill-tag"># r3n-am3r-toOl</span>
-                    </div>
-                    <div class="tool-body">
-                        <h2 class="tool-title">SERVER RENAMER</h2>
-                        <p class="tool-desc">أداة إعادة تسمية سيرفرات الدسكورد (9TR_Servers_Renamer_Tool.rar).</p>
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary" data-name="Server Renamer" data-url="https://www.mediafire.com/file/09pqm5nf1ki1axq/9TR_Servers_Renamer_Tool.rar/file">DOWNLOAD NOW</button>
-            </div>
-        </section>
-
-        <a href="https://discord.gg/رابط-سيرفرك" target="_blank" rel="noopener noreferrer" class="discord-btn">انضم إلى سيرفر الدسكورد</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">Selva <span>Store</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#catalog">المنتجات</a></li>
+      </ul>
     </div>
+  </header>
 
-    <div class="modal-backdrop" id="dlModal">
-        <div class="modal-box">
-            <h3 class="tool-title" id="modalTitle" style="font-size:1.25rem;margin-bottom:8px;text-align:center;">تحميل الأداة</h3>
-            <p class="tool-desc" style="margin-bottom:0;">باسورد فك الضغط لملف RAR:</p>
-            <div class="pass-row">
-                <code>@9TR</code>
-                <button type="button" class="btn-secondary" id="copyPassBtn">نسخ</button>
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn-secondary" id="cancelModalBtn">إلغاء</button>
-                <button type="button" class="btn-primary" id="confirmDlBtn" style="width:auto;padding:10px 20px;">متابعة إلى MediaFire</button>
-            </div>
-        </div>
-    </div>
+  <main id="top">
+    <section class="hero container">
+      <div class="badge">تصفح مباشر بدون تعقيد</div>
+      <h1>بوتات ديسكورد وتجهيز سيرفرات جاهزة</h1>
+      <p>
+        واجهة مباشرة للخدمات والمنتجات الرقمية مع إزالة بوابة دخول الأدمن وقسم الدعم الفني بالكامل.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#catalog">استعراض المنتجات</a>
+        <a class="btn btn-secondary" href="#services">الخدمات المتاحة</a>
+      </div>
+    </section>
 
-    <footer>
-        &copy; 2026 9TR — جميع الحقوق محفوظة
-    </footer>
+    <section id="services" class="section container">
+      <div class="grid">
+        <article class="card">
+          <h3>بوتات Python و Node.js</h3>
+          <p>أنظمة تذاكر، صلاحيات، إشعارات، وأوامر مخصصة حسب الطلب.</p>
+          <span class="tag">جاهز للتخصيص</span>
+        </article>
+        <article class="card">
+          <h3>هيكلة سيرفرات Discord</h3>
+          <p>تنظيم الرومات والرتب والـ Embeds بأسلوب مرتب وسريع.</p>
+          <span class="tag">تسليم سريع</span>
+        </article>
+        <article class="card">
+          <h3>شروحات برمجية</h3>
+          <p>تطبيقات عملية في بايثون، جافاسكريبت، وتطوير الواجهات.</p>
+          <span class="tag">مباشر</span>
+        </article>
+      </div>
+    </section>
 
-    <script>
-        const RAR_PASS = "@9TR";
-        const modal = document.getElementById("dlModal");
-        const modalTitle = document.getElementById("modalTitle");
-        const copyPassBtn = document.getElementById("copyPassBtn");
-        const cancelModalBtn = document.getElementById("cancelModalBtn");
-        const confirmDlBtn = document.getElementById("confirmDlBtn");
-        let pendingUrl = "";
+    <section id="catalog" class="section container">
+      <div class="grid">
+        <article class="card">
+          <h3>حزمة التذاكر المتقدمة</h3>
+          <p>فتح وإغلاق التذاكر مع حفظ السجلات بصيغة HTML.</p>
+          <span class="tag">Discord Bot</span>
+        </article>
+        <article class="card">
+          <h3>بوت التقديمات والإدارة</h3>
+          <p>نماذج تقديم تلقائية مع أزرار قبول ورفض وتنبيهات.</p>
+          <span class="tag">Management</span>
+        </article>
+      </div>
+    </section>
+  </main>
 
-        document.querySelectorAll(".tool-card button[data-url]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                pendingUrl = btn.dataset.url;
-                modalTitle.textContent = `تحميل ${btn.dataset.name}`;
-                copyPassBtn.textContent = "نسخ";
-                modal.classList.add("open");
-            });
-        });
-
-        copyPassBtn.addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText(RAR_PASS);
-                copyPassBtn.textContent = "تم النسخ";
-            } catch {
-                copyPassBtn.textContent = RAR_PASS;
-            }
-        });
-
-        cancelModalBtn.addEventListener("click", () => {
-            modal.classList.remove("open");
-            pendingUrl = "";
-        });
-
-        confirmDlBtn.addEventListener("click", () => {
-            if (!pendingUrl) return;
-            window.open(pendingUrl, "_blank", "noopener,noreferrer");
-            modal.classList.remove("open");
-            pendingUrl = "";
-        });
-    </script>
-
+  <footer>
+    <div class="container">Selva Store — جميع الحقوق محفوظة</div>
+  </footer>
 </body>
 </html>
