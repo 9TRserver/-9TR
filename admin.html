@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | لوحة الأدمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0b0914; --panel-2:#141024; --border:rgba(168,85,247,.35); --cyan:#22d3ee; --purple:#a855f7; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; --danger:#ef4444; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body {
+            background:
+                radial-gradient(circle at 15% 10%, rgba(168,85,247,.18), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(34,211,238,.14), transparent 42%),
+                var(--bg);
+            color:var(--text); min-height:100vh;
+        }
+        .nav { position:sticky; top:0; z-index:30; background:rgba(6,5,12,.9); border-bottom:1px solid var(--border); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+        .logo-9tr { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,var(--purple),var(--cyan)); color:#050508; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active, .nav a:hover { color:var(--cyan); }
+        .wrap { max-width:1100px; margin:0 auto; padding:30px 20px 64px; display:grid; gap:20px; }
+        .panel { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:24px; }
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+        .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+        .stat { background:var(--panel-2); border:1px solid var(--border); border-radius:16px; padding:16px; text-align:center; }
+        .stat .num { font-size:1.8rem; font-weight:900; color:var(--cyan); }
+        .stat .lbl { color:var(--muted); font-size:.86rem; }
+        .btn { border:none; border-radius:10px; padding:9px 14px; font-weight:800; cursor:pointer; font-size:.88rem; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .btn-danger { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid rgba(239,68,68,.45); }
+        .btn-open { background:linear-gradient(135deg,var(--cyan),#06b6d4); color:#041018; }
+        .list { display:grid; gap:10px; }
+        .row { background:#07060d; border:1px solid var(--border); border-radius:14px; padding:13px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+        .badge { font-size:.76rem; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:var(--gold); border:1px solid rgba(245,158,11,.4); font-family:monospace; }
+        .muted { color:var(--muted); font-size:.86rem; }
+        .login-box { max-width:420px; margin:60px auto; text-align:center; }
+        input { width:100%; background:#05040a; border:1px solid var(--border); color:#fff; border-radius:12px; padding:12px; margin:14px 0; outline:none; text-align:center; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <a class="brand" href="index.html"><div class="logo-9tr">9TR</div><strong>9TR Admin</strong></a>
+    <div>
+        <a href="index.html">الأدوات</a>
+        <a href="username.html">Username</a>
+        <a href="tickets.html">التذاكر</a>
+        <a href="admin.html" class="active">الأدمن</a>
+    </div>
+</nav>
+
+<main class="wrap" id="loginView">
+    <section class="panel login-box">
+        <div class="logo-9tr" style="margin:0 auto 12px; width:54px; height:54px; font-size:1.2rem;">9TR</div>
+        <h2 style="font-weight:900;">دخول لوحة الأدمن</h2>
+        <p class="muted" style="margin-top:6px;">أدخل باسورد الأدمن لعرض التذاكر وسجل التحميلات.</p>
+        <input type="password" id="adminPass" placeholder="باسورد الأدمن">
+        <button class="btn btn-open" style="width:100%;" id="loginBtn">دخول</button>
+        <p class="muted" id="loginErr" style="color:#fca5a5; margin-top:10px; display:none;">الباسورد غير صحيح.</p>
+    </section>
+</main>
+
+<main class="wrap" id="adminView" style="display:none;">
+    <section class="stats">
+        <div class="stat">
+            <div class="num" id="statTickets">0</div>
+            <div class="lbl">التذاكر المفتوحة</div>
+        </div>
+        <div class="stat">
+            <div class="num" id="statLogs">0</div>
+            <div class="lbl">النشاطات المسجلة</div>
+        </div>
+        <div class="stat">
+            <div class="num" id="statDownloads">0</div>
+            <div class="lbl">عمليات التحميل</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="top">
+            <h2 style="font-weight:900;">التذاكر المفتوحة</h2>
+            <button class="btn btn-danger" id="clearTicketsBtn">مسح التذاكر</button>
+        </div>
+        <div class="list" id="ticketsList"></div>
+    </section>
+
+    <section class="panel">
+        <div class="top">
+            <h2 style="font-weight:900;">سجل النشاطات والتحميلات</h2>
+            <button class="btn btn-danger" id="clearLogsBtn">مسح السجل</button>
+        </div>
+        <div class="list" id="logsList"></div>
+    </section>
+</main>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const ADMIN_PASSWORD = "@9TR"; // غيّر الباسورد إذا بدك
+    const TICKETS_KEY = "9tr_tickets_clean_v1";
+    const LOGS_KEY = "9tr_activity_logs_v1";
+
+    const loginView = document.getElementById("loginView");
+    const adminView = document.getElementById("adminView");
+
+    function read(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+    }
+
+    function render() {
+        const tickets = read(TICKETS_KEY);
+        const logs = read(LOGS_KEY);
+        const downloads = logs.filter(l => l.action === "RAR_OPEN").length;
+
+        statTickets.textContent = tickets.length;
+        statLogs.textContent = logs.length;
+        statDownloads.textContent = downloads;
+
+        ticketsList.innerHTML = tickets.length
+            ? tickets.map((t, i) => `
+                <div class="row">
+                    <div>
+                        <strong>#${t.id} • <span style="color:var(--cyan);font-family:monospace;">${t.tool}</span></strong>
+                        <div class="muted">${t.issue} — ${t.user} • ${t.time}</div>
+                        <div style="margin-top:4px;">${t.details}</div>
+                    </div>
+                    <button class="btn btn-dark" onclick="deleteTicket(${i})">حذف</button>
+                </div>
+            `).join("")
+            : `<p class="muted">لا توجد تذاكر.</p>`;
+
+        logsList.innerHTML = logs.length
+            ? logs.map(l => `
+                <div class="row">
+                    <div>
+                        <span class="badge">${l.action}</span>
+                        <span style="margin-right:8px;">${l.detail}</span>
+                    </div>
+                    <span class="muted">${l.time}</span>
+                </div>
+            `).join("")
+            : `<p class="muted">لا توجد نشاطات مسجلة بعد.</p>`;
+    }
+
+    window.deleteTicket = idx => {
+        const tickets = read(TICKETS_KEY);
+        tickets.splice(idx, 1);
+        localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets));
+        render();
+    };
+
+    loginBtn.addEventListener("click", () => {
+        if (adminPass.value === ADMIN_PASSWORD) {
+            loginView.style.display = "none";
+            adminView.style.display = "grid";
+            render();
+        } else {
+            loginErr.style.display = "block";
+        }
+    });
+
+    clearTicketsBtn.addEventListener("click", () => {
+        localStorage.setItem(TICKETS_KEY, "[]");
+        render();
+    });
+
+    clearLogsBtn.addEventListener("click", () => {
+        localStorage.setItem(LOGS_KEY, "[]");
+        render();
+    });
+</script>
+</body>
+</html>
