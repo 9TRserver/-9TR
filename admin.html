@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | Admin</title>
+    <title>9TR | لوحة الأدمن</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -19,29 +19,48 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
             background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
         .topbar {
             width: 100%;
-            max-width: 1050px;
-            padding: 18px 20px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+            border-bottom: 1px solid #18181b;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #3f3f46;
         }
 
         .top-btn {
             background: rgba(20, 20, 22, 0.85);
             color: #ffffff;
             border: 1px solid #3f3f46;
-            padding: 9px 18px;
+            padding: 8px 18px;
             border-radius: 999px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
         }
 
@@ -50,40 +69,119 @@
             background: #27272a;
         }
 
-        .container {
+        .login-wrap {
             width: 100%;
-            max-width: 1050px;
-            padding: 28px 20px 50px;
+            max-width: 430px;
+            margin: 80px auto;
+            padding: 0 20px;
         }
 
-        .panel {
-            background: rgba(20, 20, 22, 0.82);
+        .login-card {
+            background: rgba(20, 20, 22, 0.85);
             border: 1px solid #27272a;
             border-radius: 16px;
-            padding: 24px;
-            backdrop-filter: blur(10px);
-            margin-bottom: 20px;
-        }
-
-        .login-box {
-            max-width: 420px;
-            margin: 60px auto;
+            padding: 30px 24px;
             text-align: center;
+            backdrop-filter: blur(10px);
         }
 
-        .logo {
-            width: 100px;
-            height: 100px;
+        .login-card img {
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid #ffffff30;
             margin-bottom: 14px;
         }
 
-        input, select {
+        .layout {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 20px 48px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            background: rgba(20, 20, 22, 0.82);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 16px;
+            height: fit-content;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .side-btn {
+            width: 100%;
+            text-align: right;
+            background: #111113;
+            color: #d4d4d8;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .side-btn.active {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+        }
+
+        .main-panel {
+            background: rgba(20, 20, 22, 0.82);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 26px;
+            backdrop-filter: blur(10px);
+            min-height: 520px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: #0d0d10;
+            border: 1px solid #27272a;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat .num {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat .lbl {
+            color: #9ca3af;
+            font-size: 0.84rem;
+        }
+
+        input {
             width: 100%;
             background: #0b0b0d;
-            color: #ffffff;
+            color: #fff;
             border: 1px solid #3f3f46;
             border-radius: 10px;
             padding: 11px 14px;
@@ -92,161 +190,149 @@
         }
 
         .btn {
-            padding: 10px 18px;
+            padding: 9px 15px;
             border-radius: 10px;
             border: none;
             font-weight: 700;
+            font-size: 0.88rem;
             cursor: pointer;
         }
 
-        .btn-primary {
-            background: #ffffff;
-            color: #050505;
-        }
-
-        .btn-ghost {
-            background: #18181b;
-            color: #ffffff;
-            border: 1px solid #3f3f46;
-        }
-
-        .btn-danger {
-            background: #7f1d1d;
-            color: #fecaca;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .stat {
-            background: rgba(20, 20, 22, 0.85);
-            border: 1px solid #27272a;
-            border-radius: 14px;
-            padding: 18px;
-            text-align: center;
-        }
-
-        .stat .num {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .stat .lbl {
-            color: #9ca3af;
-            font-size: 0.88rem;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
-        }
+        .btn-primary { background: #fff; color: #050505; }
+        .btn-ghost { background: #18181b; color: #fff; border: 1px solid #3f3f46; }
+        .btn-danger { background: #7f1d1d; color: #fecaca; }
 
         .row {
-            background: #0d0d10;
+            background: #0c0c0e;
             border: 1px solid #27272a;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 10px;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .badge {
             background: #18181b;
             border: 1px solid #3f3f46;
-            color: #ffffff;
+            color: #fff;
             border-radius: 999px;
             padding: 2px 10px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             direction: ltr;
             display: inline-block;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .ban-form {
             display: grid;
             grid-template-columns: 1fr 1fr auto;
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         @media (max-width: 720px) {
-            .ban-form {
-                grid-template-columns: 1fr;
-            }
+            .ban-form { grid-template-columns: 1fr; }
         }
+
+        .tab-view { display: none; }
+        .tab-view.active { display: block; }
 
         footer {
             color: #52525b;
             font-size: 0.9rem;
-            padding: 20px;
+            padding: 18px;
             border-top: 1px solid #18181b;
             width: 100%;
             text-align: center;
-            margin-top: auto;
         }
     </style>
 </head>
 <body>
 
-    <div class="topbar">
-        <a href="tickets.html" class="top-btn">الدعم الفني</a>
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <img src="9TR.png" alt="9TR">
+            <span>9TR ADMIN</span>
+        </a>
         <div style="display:flex;gap:8px;">
-            <a href="index.html" class="top-btn">الأدوات</a>
-            <button type="button" class="top-btn" id="lockTopBtn" style="display:none;">قفل</button>
+            <a href="tickets.html" class="top-btn">الدعم الفني</a>
+            <button type="button" class="top-btn" id="logoutBtn" style="display:none;">تسجيل خروج</button>
+        </div>
+    </header>
+
+    <!-- شاشة تسجيل الدخول (لا تظهر إذا مسجل دخول مسبقاً) -->
+    <div class="login-wrap" id="loginWrap">
+        <div class="login-card">
+            <img src="9TR.png" alt="9TR">
+            <h1 style="color:#fff;margin-bottom:6px;">دخول الأدمن</h1>
+            <p style="color:#9ca3af;margin-bottom:16px;font-size:0.9rem;">سيتذكر المتصفح دخولك تلقائياً حتى تسجل خروج يدوياً</p>
+            <input type="password" id="passInput" placeholder="كلمة المرور">
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px;" id="loginBtn">دخول</button>
+            <p id="errText" style="color:#fca5a5;margin-top:10px;font-size:0.88rem;"></p>
         </div>
     </div>
 
-    <div class="container" id="loginWrap">
-        <section class="panel login-box">
-            <img src="9TR.png" alt="9TR Logo" class="logo">
-            <h1 style="color:#fff;margin-bottom:6px;">دخول الأدمن</h1>
-            <p style="color:#9ca3af;margin-bottom:16px;">أدخل كلمة المرور لإدارة التذاكر والباند</p>
-            <input type="password" id="passInput" placeholder="كلمة المرور">
-            <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;" id="loginBtn">دخول</button>
-            <p id="errText" style="color:#fca5a5;margin-top:10px;font-size:0.9rem;"></p>
-        </section>
-    </div>
+    <!-- اللوحة الواسعة -->
+    <div class="layout" id="adminLayout" style="display:none;">
+        <aside class="sidebar">
+            <button type="button" class="side-btn active" data-tab="tickets">تذاكر الدعم</button>
+            <button type="button" class="side-btn" data-tab="users">المستخدمين والباند</button>
+        </aside>
 
-    <div class="container" id="dashWrap" style="display:none;">
-        <section class="stats">
-            <div class="stat">
-                <div class="num" id="statTickets">0</div>
-                <div class="lbl">التذاكر</div>
+        <main class="main-panel">
+            <div class="stats">
+                <div class="stat">
+                    <div class="num" id="sTickets">0</div>
+                    <div class="lbl">إجمالي التذاكر</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="sOpen">0</div>
+                    <div class="lbl">تذاكر مفتوحة</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="sUsers">0</div>
+                    <div class="lbl">المستخدمين</div>
+                </div>
+                <div class="stat">
+                    <div class="num" id="sBans">0</div>
+                    <div class="lbl">المحظورين</div>
+                </div>
             </div>
-            <div class="stat">
-                <div class="num" id="statBans">0</div>
-                <div class="lbl">المحظورون (Ban)</div>
-            </div>
-        </section>
 
-        <section class="panel">
-            <h2 style="color:#fff;margin-bottom:12px;">باند مستخدم / جهاز</h2>
-            <div class="ban-form">
-                <input type="text" id="banTarget" placeholder="اسم المستخدم أو Device ID (مثال: DEV-...)">
-                <input type="text" id="banReason" placeholder="سبب الباند (اختياري)">
-                <button type="button" class="btn btn-danger" id="addBanBtn">تطبيق الباند</button>
-            </div>
-            <div id="bansList"></div>
-        </section>
-
-        <div class="grid-2">
-            <section class="panel">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <h2 style="color:#fff;">التذاكر المفتوحة</h2>
-                    <button type="button" class="btn btn-ghost" id="clearTicketsBtn">مسح الكل</button>
+            <!-- تبويب تذاكر الدعم -->
+            <section class="tab-view active" id="tab-tickets">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                    <h2 style="color:#fff;">تذاكر الدعم الفني</h2>
+                    <button type="button" class="btn btn-ghost" id="refreshBtn">تحديث</button>
                 </div>
                 <div id="ticketsBox"></div>
             </section>
-        </div>
+
+            <!-- تبويب المستخدمين والباند -->
+            <section class="tab-view" id="tab-users">
+                <h2 style="color:#fff;margin-bottom:12px;">حظر مستخدم أو جهاز يدوياً</h2>
+                <div class="ban-form">
+                    <input type="text" id="banTarget" placeholder="اسم المستخدم أو Device ID (مثال: DEV-...)">
+                    <input type="text" id="banReason" placeholder="سبب الباند (اختياري)">
+                    <button type="button" class="btn btn-danger" id="addBanBtn">تطبيق الباند</button>
+                </div>
+
+                <h3 style="color:#fff;margin:18px 0 10px;">المستخدمين المسجلين</h3>
+                <div id="usersBox"></div>
+
+                <h3 style="color:#fff;margin:18px 0 10px;">قائمة الباند الحالية</h3>
+                <div id="bansBox"></div>
+            </section>
+        </main>
     </div>
 
     <footer>
@@ -255,118 +341,180 @@
 
     <script>
         const ADMIN_PASS = "@9TR";
+        const ADMIN_SESSION_KEY = "9tr_admin_session_v1";
         const TICKETS_KEY = "9tr_tickets_v2";
         const BANS_KEY = "9tr_banned_users_v2";
+        const USERS_KEY = "9tr_users_v2";
 
         const loginWrap = document.getElementById("loginWrap");
-        const dashWrap = document.getElementById("dashWrap");
-        const lockTopBtn = document.getElementById("lockTopBtn");
+        const adminLayout = document.getElementById("adminLayout");
+        const logoutBtn = document.getElementById("logoutBtn");
 
-        function readArr(key) {
-            try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+        const readArr = (k) => {
+            try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; }
+        };
+        const writeArr = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+        function showDashboard() {
+            loginWrap.style.display = "none";
+            adminLayout.style.display = "grid";
+            logoutBtn.style.display = "inline-block";
+            renderAll();
         }
 
-        function writeArr(key, val) {
-            localStorage.setItem(key, JSON.stringify(val));
+        function showLogin() {
+            loginWrap.style.display = "block";
+            adminLayout.style.display = "none";
+            logoutBtn.style.display = "none";
         }
 
-        function renderAdmin() {
+        // فحص الجلسة المحفوظة تلقائياً
+        if (localStorage.getItem(ADMIN_SESSION_KEY) === "1") {
+            showDashboard();
+        }
+
+        document.querySelectorAll(".side-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+                btn.classList.add("active");
+                document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+                renderAll();
+            });
+        });
+
+        function renderAll() {
             const tickets = readArr(TICKETS_KEY);
             const bans = readArr(BANS_KEY);
+            const users = readArr(USERS_KEY);
 
-            document.getElementById("statTickets").textContent = tickets.length;
-            document.getElementById("statBans").textContent = bans.length;
+            document.getElementById("sTickets").textContent = tickets.length;
+            document.getElementById("sOpen").textContent = tickets.filter(t => t.status !== "مغلقة").length;
+            document.getElementById("sUsers").textContent = users.length;
+            document.getElementById("sBans").textContent = bans.length;
 
-            const bansBox = document.getElementById("bansList");
-            bansBox.innerHTML = bans.length
-                ? bans.map((b, i) => `
-                    <div class="row">
-                        <div>
-                            <span class="badge">BAN</span>
-                            <strong style="margin-right:6px;">${b.target}</strong>
-                            <div style="color:#9ca3af;font-size:0.85rem;">${b.reason || "بدون سبب"} • ${b.date}</div>
-                        </div>
-                        <button type="button" class="btn btn-ghost" onclick="removeBan(${i})">فك الباند</button>
-                    </div>
-                `).join("")
-                : `<p style="color:#9ca3af;">لا يوجد مستخدمون محظورون.</p>`;
-
+            // التذاكر
             const ticketsBox = document.getElementById("ticketsBox");
             ticketsBox.innerHTML = tickets.length
                 ? tickets.map((t, i) => `
                     <div class="row">
-                        <div style="max-width:75%;">
-                            <div><strong>#${t.id}</strong> <span class="badge"># ${t.tool}</span></div>
-                            <div style="color:#9ca3af;font-size:0.85rem;margin:4px 0;">${t.sender} • ${t.device || "-"} • ${t.createdAt}</div>
-                            <div style="white-space:pre-wrap;">${t.desc}</div>
+                        <div style="max-width:72%;">
+                            <div>
+                                <strong>#${t.id}</strong>
+                                <span class="badge"># ${t.tool}</span>
+                                <span class="badge">${t.status || "مفتوحة"}</span>
+                            </div>
+                            <div style="color:#9ca3af;font-size:0.84rem;margin:5px 0;">${t.sender} • ${t.device || "-"} • ${t.createdAt}</div>
+                            <div style="white-space:pre-wrap;line-height:1.6;">${String(t.desc).replace(/</g, "&lt;")}</div>
                         </div>
-                        <div style="display:flex;flex-direction:column;gap:6px;">
-                            <button type="button" class="btn btn-danger" onclick="banFromTicket(${i})">باند</button>
+                        <div class="row-actions">
+                            ${t.status !== "مغلقة"
+                                ? `<button type="button" class="btn btn-ghost" onclick="closeTicket(${i})">إغلاق التذكرة</button>`
+                                : ""}
+                            <button type="button" class="btn btn-danger" onclick="banUser('${(t.sender || "").replace(/'/g, "")}','${(t.device || "").replace(/'/g, "")}','باند من التذكرة #${t.id}')">باند</button>
                             <button type="button" class="btn btn-ghost" onclick="deleteTicket(${i})">حذف</button>
                         </div>
                     </div>
                 `).join("")
-                : `<p style="color:#9ca3af;">لا توجد تذاكر.</p>`;
+                : `<p style="color:#9ca3af;">لا توجد تذاكر حالياً.</p>`;
+
+            // المستخدمين
+            const usersBox = document.getElementById("usersBox");
+            usersBox.innerHTML = users.length
+                ? users.map(u => {
+                    const isBanned = bans.some(b => (b.device && b.device === u.device) || ((b.target || "").toLowerCase() === (u.name || "").toLowerCase()));
+                    return `
+                        <div class="row">
+                            <div>
+                                <strong>${u.name || "مستخدم"}</strong>
+                                <span class="badge">${u.device}</span>
+                                ${isBanned ? `<span class="badge" style="color:#fca5a5;border-color:#7f1d1d;">محظور</span>` : ""}
+                                <div style="color:#9ca3af;font-size:0.84rem;margin-top:4px;">آخر ظهور: ${u.lastSeen || "-"}</div>
+                            </div>
+                            <div class="row-actions">
+                                ${isBanned
+                                    ? `<button type="button" class="btn btn-ghost" onclick="unbanDevice('${u.device}')">فك الباند</button>`
+                                    : `<button type="button" class="btn btn-danger" onclick="banUser('${(u.name || "").replace(/'/g, "")}','${u.device}','باند من قائمة المستخدمين')">باند</button>`}
+                            </div>
+                        </div>
+                    `;
+                }).join("")
+                : `<p style="color:#9ca3af;">لا يوجد مستخدمون مسجلون بعد.</p>`;
+
+            // قائمة الباند
+            const bansBox = document.getElementById("bansBox");
+            bansBox.innerHTML = bans.length
+                ? bans.map((b, i) => `
+                    <div class="row">
+                        <div>
+                            <span class="badge" style="color:#fca5a5;border-color:#7f1d1d;">BAN</span>
+                            <strong style="margin-right:6px;">${b.target}</strong>
+                            ${b.device ? `<span class="badge">${b.device}</span>` : ""}
+                            <div style="color:#9ca3af;font-size:0.84rem;margin-top:4px;">${b.reason || "بدون سبب"} • ${b.date}</div>
+                        </div>
+                        <button type="button" class="btn btn-ghost" onclick="removeBan(${i})">فك الباند</button>
+                    </div>
+                `).join("")
+                : `<p style="color:#9ca3af;">لا يوجد محظورون.</p>`;
         }
 
-        window.removeBan = (idx) => {
-            const bans = readArr(BANS_KEY);
-            bans.splice(idx, 1);
-            writeArr(BANS_KEY, bans);
-            renderAdmin();
+        window.closeTicket = (idx) => {
+            const tickets = readArr(TICKETS_KEY);
+            if (!tickets[idx]) return;
+            tickets[idx].status = "مغلقة";
+            writeArr(TICKETS_KEY, tickets);
+            renderAll();
         };
 
         window.deleteTicket = (idx) => {
             const tickets = readArr(TICKETS_KEY);
             tickets.splice(idx, 1);
             writeArr(TICKETS_KEY, tickets);
-            renderAdmin();
+            renderAll();
         };
 
-        window.banFromTicket = (idx) => {
-            const tickets = readArr(TICKETS_KEY);
-            const t = tickets[idx];
-            if (!t) return;
+        window.banUser = (name, device, reason) => {
             const bans = readArr(BANS_KEY);
             bans.unshift({
-                target: t.sender,
-                device: t.device || "",
-                reason: `باند من التذكرة #${t.id}`,
+                target: name || device,
+                device: device || "",
+                reason: reason || "",
                 date: new Date().toLocaleString("ar-JO")
             });
             writeArr(BANS_KEY, bans);
-            renderAdmin();
+            renderAll();
+        };
+
+        window.unbanDevice = (device) => {
+            const bans = readArr(BANS_KEY).filter(b => b.device !== device);
+            writeArr(BANS_KEY, bans);
+            renderAll();
+        };
+
+        window.removeBan = (idx) => {
+            const bans = readArr(BANS_KEY);
+            bans.splice(idx, 1);
+            writeArr(BANS_KEY, bans);
+            renderAll();
         };
 
         document.getElementById("addBanBtn").addEventListener("click", () => {
             const target = document.getElementById("banTarget").value.trim();
             if (!target) return;
             const reason = document.getElementById("banReason").value.trim();
-            const bans = readArr(BANS_KEY);
-            bans.unshift({
-                target,
-                device: target.startsWith("DEV-") ? target : "",
-                reason,
-                date: new Date().toLocaleString("ar-JO")
-            });
-            writeArr(BANS_KEY, bans);
+            window.banUser(target, target.startsWith("DEV-") ? target : "", reason);
             document.getElementById("banTarget").value = "";
             document.getElementById("banReason").value = "";
-            renderAdmin();
         });
 
-        document.getElementById("clearTicketsBtn").addEventListener("click", () => {
-            writeArr(TICKETS_KEY, []);
-            renderAdmin();
-        });
+        document.getElementById("refreshBtn").addEventListener("click", renderAll);
 
         function tryLogin() {
             const val = document.getElementById("passInput").value;
             if (val === ADMIN_PASS) {
-                loginWrap.style.display = "none";
-                dashWrap.style.display = "block";
-                lockTopBtn.style.display = "inline-block";
-                renderAdmin();
+                localStorage.setItem(ADMIN_SESSION_KEY, "1");
+                document.getElementById("errText").textContent = "";
+                showDashboard();
             } else {
                 document.getElementById("errText").textContent = "كلمة المرور غير صحيحة.";
             }
@@ -377,11 +525,10 @@
             if (e.key === "Enter") tryLogin();
         });
 
-        lockTopBtn.addEventListener("click", () => {
+        logoutBtn.addEventListener("click", () => {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
             document.getElementById("passInput").value = "";
-            dashWrap.style.display = "none";
-            lockTopBtn.style.display = "none";
-            loginWrap.style.display = "block";
+            showLogin();
         });
     </script>
 </body>
