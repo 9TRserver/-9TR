@@ -23,14 +23,41 @@
             background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
         }
 
+        .topbar {
+            width: 100%;
+            max-width: 1000px;
+            padding: 18px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-btn {
+            background: rgba(20, 20, 22, 0.85);
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            padding: 9px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .top-btn:hover {
+            border-color: #ffffff;
+            background: #27272a;
+        }
+
         .container {
             width: 100%;
             max-width: 1000px;
-            padding: 40px 20px;
+            padding: 32px 20px 40px;
             text-align: center;
         }
 
-        /* الهيدر والشعار */
         .header {
             margin-bottom: 50px;
         }
@@ -59,7 +86,6 @@
             margin-top: 8px;
         }
 
-        /* شبكة الأدوات */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -147,7 +173,6 @@
             background-color: #27272a;
         }
 
-        /* زر الدسكورد والفوتر */
         .discord-btn {
             display: inline-block;
             background: #18181b;
@@ -176,7 +201,6 @@
             margin-top: auto;
         }
 
-        /* مودال التحميل */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -229,17 +253,19 @@
 </head>
 <body>
 
+    <div class="topbar">
+        <a href="tickets.html" class="top-btn">الدعم الفني</a>
+        <a href="admin.html" class="top-btn">دخول</a>
+    </div>
+
     <div class="container">
-        <!-- الهيدر -->
         <header class="header">
             <img src="9TR.png" alt="9TR Logo" class="logo">
             <h1 class="server-name">9TR</h1>
             <p class="subtitle">الموقع الرسمي لأدوات سيرفر 9TR — اختر الأداة التي تريدها</p>
         </header>
 
-        <!-- قسم الأدوات -->
         <section class="tools-grid">
-            <!-- الأداة 1: Username Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># us·er·n·am·e-toOl</span>
@@ -249,7 +275,6 @@
                 <a href="username.html" class="btn btn-primary">تشغيل الأداة</a>
             </div>
 
-            <!-- الأداة 2: Nuke Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># nu-ke-toOl</span>
@@ -259,7 +284,6 @@
                 <button type="button" class="btn btn-primary" data-name="Nuke Tool" data-url="https://www.mediafire.com/file/ltpv5nbf1agojw7/9TR_Nuker.rar/file">تحميل الأداة</button>
             </div>
 
-            <!-- الأداة 3: Copy Tool -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># cOpy-toOl</span>
@@ -269,7 +293,6 @@
                 <button type="button" class="btn btn-primary" data-name="Copy Tool" data-url="https://www.mediafire.com/file/n2yutrgvifdtpez/9TR_Cloner.rar/file">تحميل الأداة</button>
             </div>
 
-            <!-- الأداة 4: Token Login -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># t0k-en-l0g1n</span>
@@ -279,7 +302,6 @@
                 <button type="button" class="btn btn-primary" data-name="Token Login" data-url="https://www.mediafire.com/file/jimvbkwtt0ow651/9TR_Token_Login.rar/file">تحميل الأداة</button>
             </div>
 
-            <!-- الأداة 5: Server Renamer -->
             <div class="tool-card">
                 <div>
                     <span class="tool-tag"># r3n-am3r-toOl</span>
@@ -290,11 +312,9 @@
             </div>
         </section>
 
-        <!-- رابط الدسكورد -->
         <a href="https://discord.gg/رابط-سيرفرك" target="_blank" rel="noopener noreferrer" class="discord-btn">انضم إلى سيرفر الدسكورد</a>
     </div>
 
-    <!-- مودال باسورد فك الضغط -->
     <div class="modal-backdrop" id="dlModal">
         <div class="modal-box">
             <h3 class="tool-title" id="modalTitle" style="font-size:1.25rem;margin-bottom:8px;">تحميل الأداة</h3>
