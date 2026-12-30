@@ -3,163 +3,550 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9TR | نظام التذاكر</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <title>9TR | الدعم الفني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root { --bg:#050508; --panel:#0b0914; --panel-2:#141024; --border:rgba(168,85,247,.35); --cyan:#22d3ee; --purple:#a855f7; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
-        body { background:var(--bg); color:var(--text); min-height:100vh; }
-        .nav { position:sticky; top:0; z-index:30; background:rgba(6,5,12,.9); border-bottom:1px solid var(--border); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-        .logo-9tr { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,var(--purple),var(--cyan)); color:#050508; }
-        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
-        .nav a.active, .nav a:hover { color:var(--cyan); }
-        .wrap { max-width:1040px; margin:0 auto; padding:30px 20px 64px; display:grid; gap:20px; }
-        .panel { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:24px; }
-        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
-        label { display:block; font-size:.88rem; font-weight:700; color:#e9d5ff; margin-bottom:6px; }
-        input, select, textarea { width:100%; background:#05040a; border:1px solid var(--border); color:#fff; border-radius:12px; padding:11px 12px; outline:none; }
-        textarea { min-height:105px; resize:vertical; margin-top:12px; }
-        .btn { border:none; border-radius:12px; padding:11px 16px; font-weight:800; cursor:pointer; }
-        .btn-open { background:linear-gradient(135deg,var(--cyan),#06b6d4); color:#041018; }
-        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
-        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
-        .list { display:grid; gap:12px; margin-top:14px; }
-        .item { background:#07060d; border:1px solid var(--border); border-radius:16px; padding:16px; display:grid; gap:6px; }
-        .muted { color:var(--muted); font-size:.9rem; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle at top center, #1a1f24 0%, #050505 60%);
+        }
+
+        .topbar {
+            width: 100%;
+            max-width: 1000px;
+            padding: 18px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-btn {
+            background: rgba(20, 20, 22, 0.85);
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            padding: 9px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .top-btn:hover {
+            border-color: #ffffff;
+            background: #27272a;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 28px 20px 50px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff30;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+            margin-bottom: 14px;
+        }
+
+        .title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-top: 6px;
+        }
+
+        .panel {
+            background: rgba(20, 20, 22, 0.82);
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            padding: 26px;
+            backdrop-filter: blur(10px);
+            text-align: right;
+            margin-bottom: 24px;
+        }
+
+        .form-box {
+            display: none;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #27272a;
+        }
+
+        .form-box.open {
+            display: block;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            color: #e5e5e5;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            background: #0b0b0d;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: #ffffff;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .file-drop {
+            background: #0b0b0d;
+            border: 1px dashed #3f3f46;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .attachments-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .att-chip {
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            color: #e5e5e5;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #050505;
+        }
+
+        .btn-primary:hover {
+            background: #d4d4d8;
+        }
+
+        .btn-ghost {
+            background: #18181b;
+            color: #ffffff;
+            border: 1px solid #3f3f46;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .tickets-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .ticket-card {
+            background: rgba(12, 12, 14, 0.9);
+            border: 1px solid #27272a;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .ticket-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 3px 12px;
+            font-size: 0.82rem;
+            direction: ltr;
+        }
+
+        .ticket-desc {
+            color: #d4d4d8;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .ticket-imgs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .ticket-imgs img {
+            width: 110px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #3f3f46;
+        }
+
+        .ban-box {
+            display: none;
+            background: rgba(24, 10, 12, 0.92);
+            border: 1px solid #7f1d1d;
+            color: #fecaca;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .ban-box.show {
+            display: block;
+        }
+
+        .msg {
+            margin-top: 12px;
+            color: #d4d4d8;
+            font-size: 0.92rem;
+        }
+
+        footer {
+            color: #52525b;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid #18181b;
+            width: 100%;
+            text-align: center;
+            margin-top: auto;
+        }
     </style>
 </head>
 <body>
-<nav class="nav">
-    <a class="brand" href="index.html"><div class="logo-9tr">9TR</div><strong>9TR Control</strong></a>
-    <div>
-        <a href="index.html">الأدوات</a>
-        <a href="username.html">Username</a>
-        <a href="tickets.html" class="active">فتح تكت</a>
+
+    <div class="topbar">
+        <button type="button" class="top-btn" id="supportBtn">الدعم الفني</button>
+        <div style="display:flex;gap:8px;">
+            <a href="index.html" class="top-btn">الأدوات</a>
+            <a href="admin.html" class="top-btn">دخول</a>
+        </div>
     </div>
-</nav>
 
-<main class="wrap">
-    <section class="panel">
-        <div class="top">
-            <div>
-                <h1 style="font-size:1.65rem; font-weight:900;">نظام الدعم الفني (التذاكر)</h1>
-                <p class="muted">باسورد فك الضغط لجميع ملفات RAR: <code style="color:var(--gold);">@9TR</code></p>
-            </div>
-            <button type="button" class="btn btn-open" id="toggleBtn">+ فتح تكت</button>
+    <div class="container">
+        <header class="header">
+            <img src="9TR.png" alt="9TR Logo" class="logo">
+            <h1 class="title">9TR TICKETS</h1>
+            <p class="subtitle">اضغط «الدعم الفني» لفتح تذكرة جديدة واختيار الأداة</p>
+        </header>
+
+        <div class="ban-box" id="banBox">
+            <h2 style="margin-bottom:8px;">تم حظرك من نظام التذاكر</h2>
+            <p id="banReason">لا يمكنك فتح أو عرض التذاكر حالياً.</p>
         </div>
 
-        <form id="ticketForm" style="margin-top:14px;">
-            <div class="grid">
+        <section class="panel" id="mainPanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                 <div>
-                    <label for="toolSelect">اختر الأداة</label>
-                    <select id="toolSelect"></select>
+                    <h2 style="color:#fff;font-size:1.3rem;">فتح تذكرة</h2>
+                    <p style="color:#9ca3af;font-size:0.9rem;">اختر الأداة، اكتب الوصف، وأرفق ملفاتك أو صورك</p>
                 </div>
-                <div>
-                    <label for="issueSelect">نوع المشكلة</label>
-                    <select id="issueSelect">
-                        <option value="مشكلة تحميل MediaFire">مشكلة تحميل MediaFire</option>
-                        <option value="فك الضغط / باسورد @9TR">فك الضغط / باسورد @9TR</option>
-                        <option value="استفسار تشغيل">استفسار تشغيل</option>
-                        <option value="مشكلة Username Tool">مشكلة Username Tool</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="userTag">Discord Tag / ID</label>
-                    <input id="userTag" required placeholder="مثال: raed_9tr">
-                </div>
+                <button type="button" class="btn btn-primary" id="openTicketBtn">فتح تذكرة</button>
             </div>
-            <textarea id="details" required placeholder="اكتب تفاصيل التكت..."></textarea>
-            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
-                <button type="button" class="btn btn-dark" id="clearFormBtn">تفريغ</button>
-                <button type="submit" class="btn btn-purple">إرسال التكت</button>
+
+            <div class="form-box open" id="formBox">
+                <form id="ticketForm">
+                    <div class="field">
+                        <label for="toolSelect">الأداة</label>
+                        <select id="toolSelect" required></select>
+                    </div>
+
+                    <div class="field">
+                        <label for="senderName">الاسم / حسابك</label>
+                        <input type="text" id="senderName" required placeholder="اكتب اسمك أو يوزرك">
+                    </div>
+
+                    <div class="field">
+                        <label for="ticketDesc">الوصف</label>
+                        <textarea id="ticketDesc" required placeholder="اكتب تفاصيل التذكرة..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="attachmentsInput">المرفقات</label>
+                        <div class="file-drop">
+                            <input type="file" id="attachmentsInput" multiple accept="image/*,.rar,.zip,.txt,.log,.pdf">
+                        </div>
+                        <div class="attachments-preview" id="attachmentsPreview"></div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="btn btn-ghost" id="cancelBtn">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إرسال التذكرة</button>
+                    </div>
+                    <div class="msg" id="formMsg"></div>
+                </form>
             </div>
-        </form>
-    </section>
+        </section>
 
-    <section class="panel">
-        <div class="top">
-            <h2 style="font-size:1.2rem; font-weight:900;">التذاكر المسجلة</h2>
-            <button type="button" class="btn btn-dark" id="clearAllBtn">مسح الكل</button>
-        </div>
-        <div class="list" id="ticketsList"></div>
-    </section>
-</main>
+        <section class="panel" id="listPanel">
+            <h2 style="color:#fff;font-size:1.25rem;margin-bottom:10px;">تذاكرك</h2>
+            <div class="tickets-list" id="ticketsList"></div>
+        </section>
+    </div>
 
-<script src="shared-9tr.js"></script>
-<script>
-    const KEY = "9tr_tickets_clean_v1";
-    const TOOLS = [
-        { value: "c0py-t00l", label: "c0py-t00l — Copy Tool (MediaFire)" },
-        { value: "nu-ke-t00l", label: "nu-ke-t00l — Nuke Tool (MediaFire)" },
-        { value: "b0t-c0ntr0l", label: "b0t-c0ntr0l — Token Login (MediaFire)" },
-        { value: "renamer-t00l", label: "renamer-t00l — Server Renamer (MediaFire)" },
-        { value: "us•er•n•am•e-t00l", label: "us•er•n•am•e-t00l — Username Tool (Web)" }
-    ];
+    <footer>
+        &copy; 2026 9TR — جميع الحقوق محفوظة
+    </footer>
 
-    const toolSelect = document.getElementById("toolSelect");
-    const ticketForm = document.getElementById("ticketForm");
-    const ticketsList = document.getElementById("ticketsList");
+    <script>
+        const TICKETS_KEY = "9tr_tickets_v2";
+        const BANS_KEY = "9tr_banned_users_v2";
+        const DEVICE_KEY = "9tr_device_id_v1";
 
-    toolSelect.innerHTML = TOOLS.map(t => `<option value="${t.value}">${t.label}</option>`).join("");
+        const TOOLS = [
+            { value: "us•er•n•am•e-toOl", label: "# us•er•n•am•e-toOl — Username Tool" },
+            { value: "nu-ke-toOl", label: "# nu-ke-toOl — Nuke Tool" },
+            { value: "cOpy-toOl", label: "# cOpy-toOl — Copy Tool" },
+            { value: "t0k-en-l0g1n", label: "# t0k-en-l0g1n — Token Login" },
+            { value: "r3n-am3r-toOl", label: "# r3n-am3r-toOl — Server Renamer" }
+        ];
 
-    const pre = new URLSearchParams(location.search).get("tool");
-    if (pre && TOOLS.some(t => t.value === pre)) toolSelect.value = pre;
-
-    const readTickets = () => {
-        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
-    };
-
-    const writeTickets = arr => localStorage.setItem(KEY, JSON.stringify(arr));
-
-    function render() {
-        const arr = readTickets();
-        if (!arr.length) {
-            ticketsList.innerHTML = `<p class="muted">لا توجد تذاكر حالياً.</p>`;
-            return;
+        function getDeviceId() {
+            let id = localStorage.getItem(DEVICE_KEY);
+            if (!id) {
+                id = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+                localStorage.setItem(DEVICE_KEY, id);
+            }
+            return id;
         }
-        ticketsList.innerHTML = arr.map(t => `
-            <div class="item">
-                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                    <strong>#${t.id} • <span style="color:var(--cyan);font-family:monospace;">${t.tool}</span></strong>
-                    <span class="muted">${t.time}</span>
-                </div>
-                <div class="muted">${t.issue} — ${t.user}</div>
-                <div>${t.details}</div>
-            </div>
-        `).join("");
-    }
 
-    toggleBtn.addEventListener("click", () => {
-        ticketForm.style.display = ticketForm.style.display === "none" ? "block" : "none";
-    });
+        function readArr(key) {
+            try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; }
+        }
 
-    clearFormBtn.addEventListener("click", () => ticketForm.reset());
+        function writeArr(key, val) {
+            localStorage.setItem(key, JSON.stringify(val));
+        }
 
-    ticketForm.addEventListener("submit", e => {
-        e.preventDefault();
-        const arr = readTickets();
-        arr.unshift({
-            id: Math.floor(1000 + Math.random() * 9000),
-            tool: toolSelect.value,
-            issue: issueSelect.value,
-            user: userTag.value.trim(),
-            details: details.value.trim(),
-            time: new Date().toLocaleString("ar-JO")
+        function checkBanned(name) {
+            const bans = readArr(BANS_KEY);
+            const dev = getDeviceId();
+            const cleanName = (name || "").trim().toLowerCase();
+            return bans.find(b =>
+                b.device === dev || (cleanName && b.target.toLowerCase() === cleanName)
+            );
+        }
+
+        const deviceId = getDeviceId();
+        const banBox = document.getElementById("banBox");
+        const mainPanel = document.getElementById("mainPanel");
+        const listPanel = document.getElementById("listPanel");
+        const activeBan = checkBanned("");
+
+        if (activeBan) {
+            banBox.classList.add("show");
+            document.getElementById("banReason").textContent = activeBan.reason || "تم حظر جهازك من نظام التذاكر.";
+            mainPanel.style.display = "none";
+            listPanel.style.display = "none";
+        }
+
+        const toolSelect = document.getElementById("toolSelect");
+        toolSelect.innerHTML = TOOLS.map(t => `<option value="${t.value}">${t.label}</option>`).join("");
+
+        const params = new URLSearchParams(location.search);
+        const preTool = params.get("tool");
+        if (preTool && TOOLS.some(t => t.value === preTool)) {
+            toolSelect.value = preTool;
+        }
+
+        const formBox = document.getElementById("formBox");
+        const supportBtn = document.getElementById("supportBtn");
+        const openTicketBtn = document.getElementById("openTicketBtn");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const ticketForm = document.getElementById("ticketForm");
+        const attachmentsInput = document.getElementById("attachmentsInput");
+        const attachmentsPreview = document.getElementById("attachmentsPreview");
+        const formMsg = document.getElementById("formMsg");
+
+        let parsedAttachments = [];
+
+        function toggleForm(forceOpen) {
+            if (activeBan) return;
+            if (typeof forceOpen === "boolean") {
+                formBox.classList.toggle("open", forceOpen);
+            } else {
+                formBox.classList.toggle("open");
+            }
+        }
+
+        supportBtn.addEventListener("click", () => {
+            toggleForm(true);
+            formBox.scrollIntoView({ behavior: "smooth", block: "start" });
         });
-        writeTickets(arr);
-        window.S9TR?.log("TICKET_CREATED", toolSelect.value);
-        ticketForm.reset();
-        render();
-    });
 
-    clearAllBtn.addEventListener("click", () => {
-        writeTickets([]);
-        render();
-    });
+        openTicketBtn.addEventListener("click", () => toggleForm());
+        cancelBtn.addEventListener("click", () => {
+            ticketForm.reset();
+            parsedAttachments = [];
+            attachmentsPreview.innerHTML = "";
+            formMsg.textContent = "";
+            toggleForm(false);
+        });
 
-    render();
-</script>
+        attachmentsInput.addEventListener("change", async () => {
+            const files = Array.from(attachmentsInput.files || []);
+            parsedAttachments = [];
+            attachmentsPreview.innerHTML = "";
+
+            for (const file of files) {
+                if (file.size > 2 * 1024 * 1024) {
+                    const chip = document.createElement("div");
+                    chip.className = "att-chip";
+                    chip.textContent = `${file.name} (أكبر من 2MB - لن يُحفظ محلياً)`;
+                    attachmentsPreview.appendChild(chip);
+                    continue;
+                }
+
+                const dataUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(file);
+                });
+
+                const isImg = file.type.startsWith("image/");
+                parsedAttachments.push({
+                    name: file.name,
+                    type: file.type,
+                    isImg,
+                    dataUrl: isImg ? dataUrl : ""
+                });
+
+                const chip = document.createElement("div");
+                chip.className = "att-chip";
+                chip.textContent = file.name;
+                attachmentsPreview.appendChild(chip);
+            }
+        });
+
+        function renderTickets() {
+            const list = readArr(TICKETS_KEY).filter(t => !checkBanned(t.sender));
+            const box = document.getElementById("ticketsList");
+            if (!list.length) {
+                box.innerHTML = `<p style="color:#9ca3af;">لا توجد تذاكر حالياً.</p>`;
+                return;
+            }
+
+            box.innerHTML = list.map(t => `
+                <article class="ticket-card">
+                    <div class="ticket-top">
+                        <div>
+                            <strong>#${t.id}</strong> — <span class="badge"># ${t.tool}</span>
+                        </div>
+                        <span style="color:#9ca3af;font-size:0.85rem;">${t.sender} • ${t.createdAt}</span>
+                    </div>
+                    <p class="ticket-desc">${t.desc.replace(/</g, "&lt;")}</p>
+                    ${
+                        t.attachments && t.attachments.length
+                            ? `<div class="ticket-imgs">
+                                ${t.attachments.map(a => a.isImg
+                                    ? `<img src="${a.dataUrl}" alt="${a.name}">`
+                                    : `<span class="att-chip">${a.name}</span>`
+                                ).join("")}
+                               </div>`
+                            : ""
+                    }
+                </article>
+            `).join("");
+        }
+
+        ticketForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const sender = document.getElementById("senderName").value.trim();
+            const banHit = checkBanned(sender);
+            if (banHit) {
+                banBox.classList.add("show");
+                document.getElementById("banReason").textContent = banHit.reason || "تم حظرك من إرسال التذاكر.";
+                return;
+            }
+
+            const tickets = readArr(TICKETS_KEY);
+            tickets.unshift({
+                id: Math.floor(1000 + Math.random() * 9000),
+                tool: toolSelect.value,
+                sender,
+                device: deviceId,
+                desc: document.getElementById("ticketDesc").value.trim(),
+                attachments: parsedAttachments,
+                status: "مفتوحة",
+                createdAt: new Date().toLocaleString("ar-JO")
+            });
+            writeArr(TICKETS_KEY, tickets);
+
+            ticketForm.reset();
+            parsedAttachments = [];
+            attachmentsPreview.innerHTML = "";
+            formMsg.textContent = "تم إرسال التذكرة بنجاح.";
+            renderTickets();
+        });
+
+        renderTickets();
+    </script>
 </body>
 </html>
