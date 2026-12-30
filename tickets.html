@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | نظام التذاكر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0b0914; --panel-2:#141024; --border:rgba(168,85,247,.35); --cyan:#22d3ee; --purple:#a855f7; --gold:#f59e0b; --text:#f5f3ff; --muted:#a1a1aa; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { position:sticky; top:0; z-index:30; background:rgba(6,5,12,.9); border-bottom:1px solid var(--border); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+        .logo-9tr { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,var(--purple),var(--cyan)); color:#050508; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active, .nav a:hover { color:var(--cyan); }
+        .wrap { max-width:1040px; margin:0 auto; padding:30px 20px 64px; display:grid; gap:20px; }
+        .panel { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:24px; }
+        .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
+        label { display:block; font-size:.88rem; font-weight:700; color:#e9d5ff; margin-bottom:6px; }
+        input, select, textarea { width:100%; background:#05040a; border:1px solid var(--border); color:#fff; border-radius:12px; padding:11px 12px; outline:none; }
+        textarea { min-height:105px; resize:vertical; margin-top:12px; }
+        .btn { border:none; border-radius:12px; padding:11px 16px; font-weight:800; cursor:pointer; }
+        .btn-open { background:linear-gradient(135deg,var(--cyan),#06b6d4); color:#041018; }
+        .btn-purple { background:linear-gradient(135deg,var(--purple),#7e22ce); color:#fff; }
+        .btn-dark { background:var(--panel-2); color:#fff; border:1px solid var(--border); }
+        .list { display:grid; gap:12px; margin-top:14px; }
+        .item { background:#07060d; border:1px solid var(--border); border-radius:16px; padding:16px; display:grid; gap:6px; }
+        .muted { color:var(--muted); font-size:.9rem; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <a class="brand" href="index.html"><div class="logo-9tr">9TR</div><strong>9TR Control</strong></a>
+    <div>
+        <a href="index.html">الأدوات</a>
+        <a href="username.html">Username</a>
+        <a href="tickets.html" class="active">فتح تكت</a>
+    </div>
+</nav>
+
+<main class="wrap">
+    <section class="panel">
+        <div class="top">
+            <div>
+                <h1 style="font-size:1.65rem; font-weight:900;">نظام الدعم الفني (التذاكر)</h1>
+                <p class="muted">باسورد فك الضغط لجميع ملفات RAR: <code style="color:var(--gold);">@9TR</code></p>
+            </div>
+            <button type="button" class="btn btn-open" id="toggleBtn">+ فتح تكت</button>
+        </div>
+
+        <form id="ticketForm" style="margin-top:14px;">
+            <div class="grid">
+                <div>
+                    <label for="toolSelect">اختر الأداة</label>
+                    <select id="toolSelect"></select>
+                </div>
+                <div>
+                    <label for="issueSelect">نوع المشكلة</label>
+                    <select id="issueSelect">
+                        <option value="مشكلة تحميل MediaFire">مشكلة تحميل MediaFire</option>
+                        <option value="فك الضغط / باسورد @9TR">فك الضغط / باسورد @9TR</option>
+                        <option value="استفسار تشغيل">استفسار تشغيل</option>
+                        <option value="مشكلة Username Tool">مشكلة Username Tool</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="userTag">Discord Tag / ID</label>
+                    <input id="userTag" required placeholder="مثال: raed_9tr">
+                </div>
+            </div>
+            <textarea id="details" required placeholder="اكتب تفاصيل التكت..."></textarea>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                <button type="button" class="btn btn-dark" id="clearFormBtn">تفريغ</button>
+                <button type="submit" class="btn btn-purple">إرسال التكت</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="top">
+            <h2 style="font-size:1.2rem; font-weight:900;">التذاكر المسجلة</h2>
+            <button type="button" class="btn btn-dark" id="clearAllBtn">مسح الكل</button>
+        </div>
+        <div class="list" id="ticketsList"></div>
+    </section>
+</main>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const KEY = "9tr_tickets_clean_v1";
+    const TOOLS = [
+        { value: "c0py-t00l", label: "c0py-t00l — Copy Tool (MediaFire)" },
+        { value: "nu-ke-t00l", label: "nu-ke-t00l — Nuke Tool (MediaFire)" },
+        { value: "b0t-c0ntr0l", label: "b0t-c0ntr0l — Token Login (MediaFire)" },
+        { value: "renamer-t00l", label: "renamer-t00l — Server Renamer (MediaFire)" },
+        { value: "us•er•n•am•e-t00l", label: "us•er•n•am•e-t00l — Username Tool (Web)" }
+    ];
+
+    const toolSelect = document.getElementById("toolSelect");
+    const ticketForm = document.getElementById("ticketForm");
+    const ticketsList = document.getElementById("ticketsList");
+
+    toolSelect.innerHTML = TOOLS.map(t => `<option value="${t.value}">${t.label}</option>`).join("");
+
+    const pre = new URLSearchParams(location.search).get("tool");
+    if (pre && TOOLS.some(t => t.value === pre)) toolSelect.value = pre;
+
+    const readTickets = () => {
+        try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+    };
+
+    const writeTickets = arr => localStorage.setItem(KEY, JSON.stringify(arr));
+
+    function render() {
+        const arr = readTickets();
+        if (!arr.length) {
+            ticketsList.innerHTML = `<p class="muted">لا توجد تذاكر حالياً.</p>`;
+            return;
+        }
+        ticketsList.innerHTML = arr.map(t => `
+            <div class="item">
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <strong>#${t.id} • <span style="color:var(--cyan);font-family:monospace;">${t.tool}</span></strong>
+                    <span class="muted">${t.time}</span>
+                </div>
+                <div class="muted">${t.issue} — ${t.user}</div>
+                <div>${t.details}</div>
+            </div>
+        `).join("");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        ticketForm.style.display = ticketForm.style.display === "none" ? "block" : "none";
+    });
+
+    clearFormBtn.addEventListener("click", () => ticketForm.reset());
+
+    ticketForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const arr = readTickets();
+        arr.unshift({
+            id: Math.floor(1000 + Math.random() * 9000),
+            tool: toolSelect.value,
+            issue: issueSelect.value,
+            user: userTag.value.trim(),
+            details: details.value.trim(),
+            time: new Date().toLocaleString("ar-JO")
+        });
+        writeTickets(arr);
+        window.S9TR?.log("TICKET_CREATED", toolSelect.value);
+        ticketForm.reset();
+        render();
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+        writeTickets([]);
+        render();
+    });
+
+    render();
+</script>
+</body>
+</html>
