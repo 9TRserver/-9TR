@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9TR | us•er•n•am•e-t00l</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050508; --panel:#0b0914; --border:rgba(168,85,247,.35); --cyan:#22d3ee; --purple:#a855f7; --text:#f5f3ff; --muted:#a1a1aa; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; }
+        body { background:var(--bg); color:var(--text); min-height:100vh; }
+        .nav { position:sticky; top:0; z-index:30; background:rgba(6,5,12,.9); border-bottom:1px solid var(--border); padding:14px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+        .logo-9tr { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; font-weight:900; background:linear-gradient(135deg,var(--purple),var(--cyan)); color:#050508; }
+        .nav a { color:var(--muted); text-decoration:none; font-weight:700; margin-left:14px; }
+        .nav a.active, .nav a:hover { color:var(--cyan); }
+        .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+        .panel { background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:24px; }
+        .coded { font-family:monospace; direction:ltr; text-align:left; color:var(--cyan); font-weight:900; font-size:1.2rem; }
+        .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+        input { flex:1; min-width:220px; background:#05040a; border:1px solid var(--border); color:#fff; border-radius:12px; padding:12px 14px; outline:none; }
+        .btn { border:none; border-radius:12px; padding:12px 18px; font-weight:800; cursor:pointer; background:linear-gradient(135deg,var(--purple),var(--cyan)); color:#050508; }
+        .results { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:18px; }
+        .chip { background:#120e20; border:1px solid var(--border); border-radius:12px; padding:11px 13px; display:flex; justify-content:space-between; align-items:center; font-family:monospace; direction:ltr; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <a class="brand" href="index.html"><div class="logo-9tr">9TR</div><strong>9TR Control</strong></a>
+    <div>
+        <a href="index.html">الأدوات</a>
+        <a href="username.html" class="active">Username</a>
+        <a href="tickets.html">فتح تكت</a>
+    </div>
+</nav>
+
+<main class="wrap">
+    <section class="panel">
+        <div class="coded">us•er•n•am•e-t00l</div>
+        <h1 style="font-size:1.5rem; font-weight:900; margin-top:4px;">Username Tool</h1>
+        <p style="color:var(--muted); margin-top:6px;">توليد وتنسيق أسماء مستخدمين مباشرة داخل الموقع.</p>
+
+        <div class="row">
+            <input id="baseName" placeholder="اكتب اسم أساسي مثل: 9tr أو selva">
+            <button class="btn" id="genBtn">توليد الأسماء</button>
+        </div>
+        <div class="results" id="results"></div>
+    </section>
+</main>
+
+<script src="shared-9tr.js"></script>
+<script>
+    const baseName = document.getElementById("baseName");
+    const results = document.getElementById("results");
+
+    function buildVariants(raw) {
+        const clean = (raw.trim() || "9tr").toLowerCase().replace(/[^a-z0-9_]/g, "");
+        return [
+            `${clean}_9tr`,
+            `9tr_${clean}`,
+            `x_${clean}_x`,
+            `${clean}.hq`,
+            `real_${clean}`,
+            `i_${clean}_09`
+        ];
+    }
+
+    function render() {
+        const list = buildVariants(baseName.value);
+        results.innerHTML = list.map(name => `
+            <div class="chip">
+                <span>${name}</span>
+                <button type="button" style="background:none;border:none;color:#22d3ee;font-weight:800;cursor:pointer;" onclick="navigator.clipboard?.writeText('${name}')">نسخ</button>
+            </div>
+        `).join("");
+    }
+
+    genBtn.addEventListener("click", render);
+    baseName.addEventListener("input", render);
+    render();
+</script>
+</body>
+</html>
